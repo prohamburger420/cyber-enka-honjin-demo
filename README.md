@@ -8,3 +8,10 @@
 - `data/chokubai.json`（魂直売所）は自前で売る前提の品書き。値段は案
 - 課金（Stripe）・会員・広告は見た目だけ。本物のお金は動かない
 - `?debug` を付けると操作ログ（端末内の localStorage のみ）が見える
+
+## 2026-12-09 作り直し
+- 後ろにずっと「祭馬町 こぶし銀座三丁目」の夜の商店街（CSS 3D）。スクロールで奥へ歩く。中身は箱でなく物（8トラ・自販機・番付・木札・提灯・大福帳）
+- ラジオは 8トラを差すと受信。チャット欄も埋め込む。チャットの言葉で街が変わる（こぶし→揺れる／8888→提灯と紙吹雪／祝→花火／曲名→その8トラが光る／おひねり→銭）。本番は中継が書き出すチャットの JSON を `CHAT_URL` で読む。いまはサンプルの書き込み
+- 下の帯は周波数をやめて「町内案内」（店の名前）
+- **サイバー演歌番付**：`python ranking/rank.py`（`--check` で自己確認）→ `data/ranking.json`。所ごとの持ち点（`ranking/weights.json`）を量の割合で山分け。YouTube は実データ（写しは `data/snap/youtube/`、7日後から週の増分）、ほかは `data/snap/sample.json` の見本。チャットは番組の `chat_collect.py` の出力をそのまま `data/snap/chat/` に置けば数える
+- **帳場（委託と分配）**：`python ledger/ledger.py`（`--check`）→ `data/ledger.json`。作品ごとの権利の持ち分（`data/chokubai.json` の rights）× 制作者の契約（`data/producers.json`）＋会費と広告の山を番付の点で山分け。決まりは `ledger/rules.json`。見本の制作者2者は架空

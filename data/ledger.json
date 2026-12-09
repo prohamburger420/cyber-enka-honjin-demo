@@ -1,0 +1,79 @@
+{
+ "_note": "帳場（月ごとの分配帳）。ledger/ledger.py が書く。数字は見本（作り話）。決まりは ledger.py の先頭と ledger/rules.json。",
+ "month": "2026-12",
+ "rules": {
+  "_note": "分配の決まり（案）。pay_fee_rate は決済手数料として見込む率（仮の値。実際の率は決済会社との契約で決まる）。",
+  "pay_fee_rate": 0.036,
+  "member_pool_rate": 0.3,
+  "ad_pool_rate": 0.3,
+  "pool_basis": "その月の番付の点（各週の点の合計）。制作者ごとに、持っている曲の点を権利の割合で足す"
+ },
+ "income": {
+  "sales_gross": 20400,
+  "pay_fee": 735,
+  "membership": 186000,
+  "ads": 60000,
+  "total": 265665
+ },
+ "producers": [
+  {
+   "id": "minato",
+   "name": "港町ネオン企画",
+   "sample": true,
+   "contract": {
+    "sales": 0.8,
+    "pool": true
+   },
+   "payout": "Stripe Connect（自動）",
+   "sales": 3817,
+   "member": 4436,
+   "ads": 1431,
+   "points": 900.0,
+   "total": 9684
+  },
+  {
+   "id": "roji",
+   "name": "路地裏シンセ堂",
+   "sample": true,
+   "contract": {
+    "sales": 0.75,
+    "pool": true
+   },
+   "payout": "銀行振込（月末締め・翌月末払い）",
+   "sales": 2602,
+   "member": 2070,
+   "ads": 667,
+   "points": 420.0,
+   "total": 5339
+  }
+ ],
+ "house": {
+  "sales": 13246,
+  "member": 179494,
+  "ads": 57902,
+  "total": 250642
+ },
+ "lines": [
+  {
+   "producer": "minato",
+   "kind": "売上",
+   "item": "波止場ネオン節",
+   "qty": 9,
+   "yen": 2082
+  },
+  {
+   "producer": "roji",
+   "kind": "売上",
+   "item": "路地裏ブレイクビーツ音頭",
+   "qty": 3,
+   "yen": 2602
+  },
+  {
+   "producer": "minato",
+   "kind": "売上",
+   "item": "夜明けの電脳港（共作）",
+   "qty": 15,
+   "yen": 1735
+  }
+ ]
+}

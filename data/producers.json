@@ -1,0 +1,8 @@
+{
+ "_note": "制作者（作品を預ける人）の台帳。contract は案。sales=売上（決済手数料を引いた後）のうち制作者に渡す割合、pool=会費・広告の山分けに入るか。見本の2者は架空。",
+ "producers": [
+  {"id": "inka", "name": "引火帝国", "kind": "本家", "contract": {"sales": 1.0, "pool": true}, "payout": "本陣の売上として計上（分配なし）"},
+  {"id": "minato", "name": "港町ネオン企画", "sample": true, "kind": "委託", "contract": {"sales": 0.8, "pool": true}, "payout": "Stripe Connect（自動）"},
+  {"id": "roji", "name": "路地裏シンセ堂", "sample": true, "kind": "委託", "contract": {"sales": 0.75, "pool": true}, "payout": "銀行振込（月末締め・翌月末払い）"}
+ ]
+}

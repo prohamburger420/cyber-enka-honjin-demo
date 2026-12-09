@@ -1,0 +1,324 @@
+{
+ "_note": "サイバー演歌番付（週間）。ranking/rank.py が書く。決まりは rank.py の先頭と weights.json。",
+ "week": "2026-W50",
+ "period": "2026-12-07〜2026-12-13",
+ "made": "2026-12-09T17:11+09:00",
+ "kind": "速報",
+ "weights": {
+  "youtube": 35,
+  "sns": 25,
+  "chat": 15,
+  "sales": 15,
+  "plays": 10
+ },
+ "sources": {
+  "youtube": {
+   "status": "実データ",
+   "basis": "累計（2026-12-09 の値。7日後の写しから週の増分に切り替わる）"
+  },
+  "chat": {
+   "status": "見本",
+   "note": "見本（作り話の数字）。集める仕組みができた所から本物に置き換わる。sns=X等で触れた人数、chat=チャットで触れた人数×日、sales=直売所で売れた数、plays=本陣での再生＋カラオケ"
+  },
+  "sns": {
+   "status": "見本",
+   "note": "見本（作り話の数字）。集める仕組みができた所から本物に置き換わる。sns=X等で触れた人数、chat=チャットで触れた人数×日、sales=直売所で売れた数、plays=本陣での再生＋カラオケ"
+  },
+  "sales": {
+   "status": "見本",
+   "note": "見本（作り話の数字）。集める仕組みができた所から本物に置き換わる。sns=X等で触れた人数、chat=チャットで触れた人数×日、sales=直売所で売れた数、plays=本陣での再生＋カラオケ"
+  },
+  "plays": {
+   "status": "見本",
+   "note": "見本（作り話の数字）。集める仕組みができた所から本物に置き換わる。sns=X等で触れた人数、chat=チャットで触れた人数×日、sales=直売所で売れた数、plays=本陣での再生＋カラオケ"
+  }
+ },
+ "entries": [
+  {
+   "id": "-zMTqX8UtCY",
+   "title": "帰ってこいよ  CYBER ENKA FUNKY MIX",
+   "artist": "紅阪えな",
+   "key": "帰ってこいよ",
+   "thumb": "https://i.ytimg.com/vi/-zMTqX8UtCY/hqdefault.jpg",
+   "link": "https://www.youtube.com/watch?v=-zMTqX8UtCY",
+   "points": 2960.1,
+   "parts": {
+    "youtube": 2232.9,
+    "chat": 186.2,
+    "sns": 379.4,
+    "sales": 0.0,
+    "plays": 161.6
+   },
+   "raw": {
+    "youtube": 126000,
+    "chat": 18.0,
+    "sns": 95.0,
+    "sales": 0.0,
+    "plays": 160.0
+   },
+   "prev": null,
+   "weeks": 1,
+   "rank": 1
+  },
+  {
+   "id": "Rp6C3y6CynI",
+   "title": "轟天雷歌",
+   "artist": "雷音こずえ",
+   "key": "轟天雷歌",
+   "thumb": "https://i.ytimg.com/vi/Rp6C3y6CynI/hqdefault.jpg",
+   "link": "https://www.youtube.com/watch?v=Rp6C3y6CynI",
+   "points": 2145.6,
+   "parts": {
+    "youtube": 531.6,
+    "chat": 393.1,
+    "sns": 559.1,
+    "sales": 480.0,
+    "plays": 181.8
+   },
+   "raw": {
+    "youtube": 30000,
+    "chat": 38.0,
+    "sns": 140.0,
+    "sales": 8.0,
+    "plays": 180.0
+   },
+   "prev": null,
+   "weeks": 1,
+   "rank": 2
+  },
+  {
+   "id": "gfHrn2eUJ0k",
+   "title": "雷鳴江湖 THUNDER OF JIANGHU",
+   "artist": "雷音こずえ",
+   "key": "雷鳴江湖",
+   "thumb": "https://i.ytimg.com/vi/gfHrn2eUJ0k/hqdefault.jpg",
+   "link": "https://www.youtube.com/watch?v=gfHrn2eUJ0k",
+   "points": 1097.3,
+   "parts": {
+    "youtube": 95.7,
+    "chat": 310.3,
+    "sns": 479.2,
+    "sales": 0.0,
+    "plays": 212.1
+   },
+   "raw": {
+    "youtube": 5400,
+    "chat": 30.0,
+    "sns": 120.0,
+    "sales": 0.0,
+    "plays": 210.0
+   },
+   "prev": null,
+   "weeks": 1,
+   "rank": 3
+  },
+  {
+   "id": "6ez5sJPMIyc",
+   "title": "グルーヴィン幽玄2026",
+   "artist": "紅阪えな",
+   "key": "グルーヴィン幽玄2026",
+   "thumb": "https://i.ytimg.com/vi/6ez5sJPMIyc/hqdefault.jpg",
+   "link": "https://www.youtube.com/watch?v=6ez5sJPMIyc",
+   "points": 1025.5,
+   "parts": {
+    "youtube": 177.2,
+    "chat": 0.0,
+    "sns": 87.9,
+    "sales": 720.0,
+    "plays": 40.4
+   },
+   "raw": {
+    "youtube": 10000,
+    "chat": 0.0,
+    "sns": 22.0,
+    "sales": 12.0,
+    "plays": 40.0
+   },
+   "prev": null,
+   "weeks": 1,
+   "rank": 4
+  },
+  {
+   "id": "Ty1Zm8EWuxU",
+   "title": "ヤバ寿司",
+   "artist": "金切みそら",
+   "key": "ヤバ寿司",
+   "thumb": "https://i.ytimg.com/vi/Ty1Zm8EWuxU/hqdefault.jpg",
+   "link": "https://www.youtube.com/watch?v=Ty1Zm8EWuxU",
+   "points": 845.6,
+   "parts": {
+    "youtube": 0.0,
+    "chat": 155.2,
+    "sns": 299.5,
+    "sales": 300.0,
+    "plays": 90.9
+   },
+   "raw": {
+    "youtube": 0,
+    "chat": 15.0,
+    "sns": 75.0,
+    "sales": 5.0,
+    "plays": 90.0
+   },
+   "prev": null,
+   "weeks": 1,
+   "rank": 5
+  },
+  {
+   "id": "n2taCD3ZtCY",
+   "title": "ネオンしぐれ CYBER ENKA FUNKY Ver.",
+   "artist": "紅阪えな",
+   "key": "ネオンしぐれ",
+   "thumb": "https://i.ytimg.com/vi/n2taCD3ZtCY/hqdefault.jpg",
+   "link": "https://www.youtube.com/watch?v=n2taCD3ZtCY",
+   "points": 577.7,
+   "parts": {
+    "youtube": 283.5,
+    "chat": 113.8,
+    "sns": 119.8,
+    "sales": 0.0,
+    "plays": 60.6
+   },
+   "raw": {
+    "youtube": 16000,
+    "chat": 11.0,
+    "sns": 30.0,
+    "sales": 0.0,
+    "plays": 60.0
+   },
+   "prev": null,
+   "weeks": 1,
+   "rank": 6
+  },
+  {
+   "id": "bkOVObFygAs",
+   "title": "おやりなさい（2026）",
+   "artist": "雷音こずえ",
+   "key": "おやりなさい（2026）",
+   "thumb": "https://i.ytimg.com/vi/bkOVObFygAs/hqdefault.jpg",
+   "link": "https://www.youtube.com/watch?v=bkOVObFygAs",
+   "points": 374.1,
+   "parts": {
+    "youtube": 125.8,
+    "chat": 93.1,
+    "sns": 119.8,
+    "sales": 0.0,
+    "plays": 35.4
+   },
+   "raw": {
+    "youtube": 7100,
+    "chat": 9.0,
+    "sns": 30.0,
+    "sales": 0.0,
+    "plays": 35.0
+   },
+   "prev": null,
+   "weeks": 1,
+   "rank": 7
+  },
+  {
+   "id": "KanaxaJjzWM",
+   "title": "ラーメン入魂",
+   "artist": "ドクター・ペ",
+   "key": "ラーメン入魂",
+   "thumb": "https://i.ytimg.com/vi/KanaxaJjzWM/hqdefault.jpg",
+   "link": "https://www.youtube.com/watch?v=KanaxaJjzWM",
+   "points": 329.4,
+   "parts": {
+    "youtube": 26.6,
+    "chat": 72.4,
+    "sns": 159.7,
+    "sales": 0.0,
+    "plays": 70.7
+   },
+   "raw": {
+    "youtube": 1500,
+    "chat": 7.0,
+    "sns": 40.0,
+    "sales": 0.0,
+    "plays": 70.0
+   },
+   "prev": null,
+   "weeks": 1,
+   "rank": 8
+  },
+  {
+   "id": "4mwKNWHRELI",
+   "title": "ネオンしぐれ",
+   "artist": "金切みそら・ドクター・ペ",
+   "key": "ネオンしぐれ",
+   "thumb": "https://i.ytimg.com/vi/4mwKNWHRELI/hqdefault.jpg",
+   "link": "https://www.youtube.com/watch?v=4mwKNWHRELI",
+   "points": 294.2,
+   "parts": {
+    "youtube": 0.0,
+    "chat": 113.8,
+    "sns": 119.8,
+    "sales": 0.0,
+    "plays": 60.6
+   },
+   "raw": {
+    "youtube": 0,
+    "chat": 11.0,
+    "sns": 30.0,
+    "sales": 0.0,
+    "plays": 60.0
+   },
+   "prev": null,
+   "weeks": 1,
+   "rank": 9
+  },
+  {
+   "id": "Zr_oIL3rf1Q",
+   "title": "麺より長いこの未練",
+   "artist": "スパゲティ墨須（すみす）",
+   "key": "麺より長いこの未練",
+   "thumb": "https://i.ytimg.com/vi/Zr_oIL3rf1Q/hqdefault.jpg",
+   "link": "https://www.youtube.com/watch?v=Zr_oIL3rf1Q",
+   "points": 186.0,
+   "parts": {
+    "youtube": 26.6,
+    "chat": 0.0,
+    "sns": 103.8,
+    "sales": 0.0,
+    "plays": 55.6
+   },
+   "raw": {
+    "youtube": 1500,
+    "chat": 0.0,
+    "sns": 26.0,
+    "sales": 0.0,
+    "plays": 55.0
+   },
+   "prev": null,
+   "weeks": 1,
+   "rank": 10
+  },
+  {
+   "id": "atc-uEL90z4",
+   "title": "電脳ながしうた",
+   "artist": "金切みそら",
+   "key": "電脳ながしうた",
+   "thumb": "https://i.ytimg.com/vi/atc-uEL90z4/hqdefault.jpg",
+   "link": "https://www.youtube.com/watch?v=atc-uEL90z4",
+   "points": 164.3,
+   "parts": {
+    "youtube": 0.0,
+    "chat": 62.1,
+    "sns": 71.9,
+    "sales": 0.0,
+    "plays": 30.3
+   },
+   "raw": {
+    "youtube": 0,
+    "chat": 6.0,
+    "sns": 18.0,
+    "sales": 0.0,
+    "plays": 30.0
+   },
+   "prev": null,
+   "weeks": 1,
+   "rank": 11
+  }
+ ]
+}

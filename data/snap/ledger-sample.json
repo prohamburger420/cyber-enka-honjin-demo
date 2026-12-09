@@ -1,0 +1,14 @@
+{
+ "_note": "見本（作り話の数字）。本番は Stripe の売上・会費・提灯の請求から自動で作る。",
+ "month": "2026-12",
+ "sales": [
+  {"item": "グルーヴィン幽玄(New Version)", "price": 300, "qty": 12},
+  {"item": "CYBER ENKA SHOGUN", "price": 1500, "qty": 4},
+  {"item": "波止場ネオン節", "price": 300, "qty": 9},
+  {"item": "路地裏ブレイクビーツ音頭", "price": 1200, "qty": 3},
+  {"item": "夜明けの電脳港（共作）", "price": 300, "qty": 15}
+ ],
+ "membership_revenue": 186000,
+ "ad_revenue": 60000,
+ "extra_points": {"minato": 900, "roji": 420}
+}

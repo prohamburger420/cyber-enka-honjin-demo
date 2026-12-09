@@ -1,131 +1,285 @@
 {
- "_note": "魂直売所の品書き（自前で売る前提）。題名とジャケットは 2026-12-09 に引火帝国の Bandcamp 公開ページから取った実データ。値段・形式は案。本番はジャケット・試聴・本体の音源を自前の置き場（R2 等）に置き、Stripe で決済→署名付きURLでダウンロード。src は出どころの記録だけで、画面には出さない。",
+ "_note": "魂直売所の品書き（自前で売る前提）。題名とジャケットは 2026-12-09 に引火帝国の Bandcamp 公開ページから取った実データ。値段・形式は案。本番はジャケット・試聴・本体の音源を自前の置き場（R2 等）に置き、Stripe で決済→署名付きURLでダウンロード。src は出どころの記録だけで、画面には出さない。　rights=その作品の権利の持ち分（producers.json の id と割合、合計1）。sample=true は委託の見本（架空）。",
  "items": [
   {
    "title": "CYBER JAIPONG BREAK DOWN!",
    "art": "https://f4.bcbits.com/img/a0533256131_2.jpg",
    "src": "https://cyberenka.bandcamp.com/album/cyber-jaipong-break-down",
    "kind": "album",
-   "price": 1500
+   "price": 1500,
+   "rights": [
+    {
+     "producer": "inka",
+     "share": 1
+    }
+   ]
   },
   {
    "title": "電子の海賊",
    "art": "https://f4.bcbits.com/img/a1179242409_2.jpg",
    "src": "https://kozuecyber.bandcamp.com/album/--4",
    "kind": "album",
-   "price": 1500
+   "price": 1500,
+   "rights": [
+    {
+     "producer": "inka",
+     "share": 1
+    }
+   ]
   },
   {
    "title": "昭和リバーサイドメモリー",
    "art": "https://f4.bcbits.com/img/a3082357258_2.jpg",
    "src": "https://cyberenka.bandcamp.com/album/--2",
    "kind": "album",
-   "price": 1500
+   "price": 1500,
+   "rights": [
+    {
+     "producer": "inka",
+     "share": 1
+    }
+   ]
   },
   {
    "title": "CYBER ENKA SHOGUN",
    "art": "https://f4.bcbits.com/img/a2822075552_2.jpg",
    "src": "https://cyberenka.bandcamp.com/album/cyber-enka-shogun",
    "kind": "album",
-   "price": 1500
+   "price": 1500,
+   "rights": [
+    {
+     "producer": "inka",
+     "share": 1
+    }
+   ]
   },
   {
    "title": "永愛艶歌 EIAI ENKA",
    "art": "https://f4.bcbits.com/img/a0061767339_2.jpg",
    "src": "https://cyberenka.bandcamp.com/album/eiai-enka",
    "kind": "album",
-   "price": 1500
+   "price": 1500,
+   "rights": [
+    {
+     "producer": "inka",
+     "share": 1
+    }
+   ]
   },
   {
    "title": "CYBER ENKA REVOLUTION",
    "art": "https://f4.bcbits.com/img/a1570242760_2.jpg",
    "src": "https://kozuecyber.bandcamp.com/album/cyber-enka-revolution",
    "kind": "album",
-   "price": 1500
+   "price": 1500,
+   "rights": [
+    {
+     "producer": "inka",
+     "share": 1
+    }
+   ]
   },
   {
    "title": "覚悟! KAKUGO",
    "art": "https://f4.bcbits.com/img/a2642400119_2.jpg",
    "src": "https://cyberenka.bandcamp.com/album/kakugo",
    "kind": "album",
-   "price": 1500
+   "price": 1500,
+   "rights": [
+    {
+     "producer": "inka",
+     "share": 1
+    }
+   ]
   },
   {
    "title": "時代外れの男",
    "art": "https://f4.bcbits.com/img/a0547794325_2.jpg",
    "src": "https://assamcyber.bandcamp.com/album/-",
    "kind": "album",
-   "price": 1500
+   "price": 1500,
+   "rights": [
+    {
+     "producer": "inka",
+     "share": 1
+    }
+   ]
   },
   {
    "title": "渋谷でナマステ -ENKA FLAME-",
    "art": "https://f4.bcbits.com/img/a0380195829_2.jpg",
    "src": "https://assamcyber.bandcamp.com/track/enka-flame",
    "kind": "single",
-   "price": 300
+   "price": 300,
+   "rights": [
+    {
+     "producer": "inka",
+     "share": 1
+    }
+   ]
   },
   {
    "title": "丸竹サイバー京都",
    "art": "https://f4.bcbits.com/img/a1131632019_2.jpg",
    "src": "https://kozuecyber.bandcamp.com/album/--3",
    "kind": "album",
-   "price": 1500
+   "price": 1500,
+   "rights": [
+    {
+     "producer": "inka",
+     "share": 1
+    }
+   ]
   },
   {
    "title": "ブルーワーカー烈歌",
    "art": "https://f4.bcbits.com/img/a2925625528_2.jpg",
    "src": "https://assamcyber.bandcamp.com/track/-",
    "kind": "single",
-   "price": 300
+   "price": 300,
+   "rights": [
+    {
+     "producer": "inka",
+     "share": 1
+    }
+   ]
   },
   {
    "title": "ちょっといいアンタ",
    "art": "https://f4.bcbits.com/img/a2798292826_2.jpg",
    "src": "https://kozuecyber.bandcamp.com/album/--2",
    "kind": "album",
-   "price": 1500
+   "price": 1500,
+   "rights": [
+    {
+     "producer": "inka",
+     "share": 1
+    }
+   ]
   },
   {
    "title": "CYBER ENKA BREAK DOWN",
    "art": "https://f4.bcbits.com/img/a3452065342_2.jpg",
    "src": "https://kozuecyber.bandcamp.com/album/cyber-enka-break-down",
    "kind": "album",
-   "price": 1500
+   "price": 1500,
+   "rights": [
+    {
+     "producer": "inka",
+     "share": 1
+    }
+   ]
   },
   {
    "title": "ピクルスはみ出し者",
    "art": "https://f4.bcbits.com/img/a4176745933_2.jpg",
    "src": "https://boggieburger.bandcamp.com/track/--2",
    "kind": "single",
-   "price": 300
+   "price": 300,
+   "rights": [
+    {
+     "producer": "inka",
+     "share": 1
+    }
+   ]
   },
   {
    "title": "グルーヴィン幽玄(New Version)",
    "art": "https://f4.bcbits.com/img/a1253011910_2.jpg",
    "src": "https://kozuecyber.bandcamp.com/track/new-version",
    "kind": "single",
-   "price": 300
+   "price": 300,
+   "rights": [
+    {
+     "producer": "inka",
+     "share": 1
+    }
+   ]
   },
   {
    "title": "ストレイキャット旅情",
    "art": "https://f4.bcbits.com/img/a2703583956_2.jpg",
    "src": "https://tamacyber.bandcamp.com/track/-",
    "kind": "single",
-   "price": 300
+   "price": 300,
+   "rights": [
+    {
+     "producer": "inka",
+     "share": 1
+    }
+   ]
   },
   {
    "title": "ヤバ寿司 弐〇弐伍",
    "art": "https://f4.bcbits.com/img/a0108243623_2.jpg",
    "src": "https://boggieburger.bandcamp.com/track/-",
    "kind": "single",
-   "price": 300
+   "price": 300,
+   "rights": [
+    {
+     "producer": "inka",
+     "share": 1
+    }
+   ]
   },
   {
    "title": "リスペクト神羅万象",
    "art": "https://f4.bcbits.com/img/a0866149344_2.jpg",
    "src": "https://kenjirocyber.bandcamp.com/track/-",
    "kind": "single",
-   "price": 300
+   "price": 300,
+   "rights": [
+    {
+     "producer": "inka",
+     "share": 1
+    }
+   ]
+  },
+  {
+   "title": "波止場ネオン節",
+   "kind": "single",
+   "price": 300,
+   "sample": true,
+   "rights": [
+    {
+     "producer": "minato",
+     "share": 1
+    }
+   ],
+   "src": null,
+   "art": null
+  },
+  {
+   "title": "路地裏ブレイクビーツ音頭",
+   "kind": "album",
+   "price": 1200,
+   "sample": true,
+   "rights": [
+    {
+     "producer": "roji",
+     "share": 1
+    }
+   ],
+   "src": null,
+   "art": null
+  },
+  {
+   "title": "夜明けの電脳港（共作）",
+   "kind": "single",
+   "price": 300,
+   "sample": true,
+   "rights": [
+    {
+     "producer": "inka",
+     "share": 0.5
+    },
+    {
+     "producer": "minato",
+     "share": 0.5
+    }
+   ],
+   "src": null,
+   "art": null
   }
  ]
 }
