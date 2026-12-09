@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>サイバー演歌 本陣｜提案デモ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=Yuji+Syuku&family=Yuji+Boku&family=Shippori+Mincho+B1:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="sumi" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/>
+  </filter>
+</svg>
+
+<div class="demo-band">提案用デモ（試作・非公式）｜課金・広告・会員はまだ動きません。数字と映像はYouTube・Bandcampの公開情報（2026-12-09時点）</div>
+
+<!-- ===== 100.8 放送局（入口） ===== -->
+<section id="f1008" class="sec hero" data-freq="100.8" data-name="放送局">
+  <div class="floor" aria-hidden="true"></div>
+  <div class="hero-grid">
+    <h1 class="honjin" aria-label="サイバー演歌 本陣">
+      <span class="tate ink" data-glitch="本陣">本陣</span><span class="rakkan" aria-hidden="true">引火</span>
+      <span class="sub">サイバー演歌<br>こぶし銀座三丁目</span>
+    </h1>
+
+    <div class="radio" id="radio">
+      <div class="radio-top">
+        <span class="lamp" id="onair">● ON AIR</span>
+        <span class="dot">CYBER ENKA BREAK DOWN RADIO 24</span>
+      </div>
+      <div class="radio-screen" id="radioScreen">
+        <button class="tune-btn" id="tuneBtn" type="button">
+          <span class="tune-kanji">受信</span>
+          <span class="tune-sub">TAP TO TUNE IN</span>
+        </button>
+      </div>
+      <div class="radio-foot">
+        <span class="freq-big"><b>100.8</b> MHz</span>
+        <span class="always">24時間 ずっと鳴っとる</span>
+      </div>
+    </div>
+
+    <aside class="kozue-card">
+      <div class="kc-head">今朝のこずえ <small>12/09 朝6時の放送より</small></div>
+      <p class="kc-line">「実はあたし、ちょっとだけ気分が沈んでてさ。」</p>
+      <p class="kc-note">毎朝の番組の台本から、その日のひと言が自動でここに載る想定。</p>
+    </aside>
+  </div>
+  <p class="scroll-hint">ダイヤルを回すか、下へ ↓</p>
+</section>
+
+<!-- ===== 101.3 瓦版（最近の動き） ===== -->
+<section id="f1013" class="sec kawaraban" data-freq="101.3" data-name="瓦版">
+  <header class="sec-head">
+    <span class="freq-tag">101.3</span>
+    <h2><span class="kanji">瓦版</span><span class="en">KAWARABAN / いま街で起きとること</span></h2>
+  </header>
+  <div class="heat-wrap">
+    <div class="heat-title">街の熱 <small>再生数から算出</small></div>
+    <ol class="heat" id="heat"></ol>
+  </div>
+  <div class="feed" id="feed"></div>
+  <p class="note">いまは YouTube だけ実データ。X・note・TikTok は同じ形の箱をあとで足す（こずえの番組のニュースと同じデータを使い回す）。</p>
+</section>
+
+<!-- ===== 102.5 映写小屋 ===== -->
+<section id="f1025" class="sec eisha" data-freq="102.5" data-name="映写小屋">
+  <header class="sec-head">
+    <span class="freq-tag">102.5</span>
+    <h2><span class="kanji">映写小屋</span><span class="en">MV THEATER</span></h2>
+  </header>
+  <div class="theater">
+    <div class="screen" id="screen"><div class="screen-idle">演目を選ぶと幕が開く</div></div>
+    <ul class="playbill" id="playbill"></ul>
+  </div>
+  <div class="karaoke-bar">
+    <button class="karaoke-btn" id="karaokeBtn" type="button" aria-pressed="false">🎤 カラオケモード</button>
+    <span class="karaoke-state" id="karaokeState"></span>
+  </div>
+  <p class="note">MV には歌詞が映っとるから、音だけ「声を抜いた版」に差し替えればそのままカラオケになる。声を抜くのは夜のバッチ（AI分離）でまとめてやって、できた曲から順にここで切り替わる。</p>
+</section>
+
+<!-- ===== 103.7 魂直売所 ===== -->
+<section id="f1037" class="sec chokubai" data-freq="103.7" data-name="魂直売所">
+  <header class="sec-head">
+    <span class="freq-tag">103.7</span>
+    <h2><span class="kanji">魂直売所</span><span class="en">TAMASHII DIRECT / 楽曲の直売</span></h2>
+  </header>
+  <div class="vending">
+    <div class="vm-top"><span class="vm-logo">魂</span><span class="vm-copy-wrap"><span class="vm-copy">つめた〜い電子音 あったか〜い情念</span></span></div>
+    <div class="vm-glass" id="vmGlass"></div>
+    <div class="vm-tray" id="vmTray"><span class="tray-empty">取り出し口</span></div>
+  </div>
+  <p class="note">外のストアに飛ばさず、本陣の中で売り切る。ボタンで1枚落ちてくる → 取り出し口で試聴・購入 → その場でダウンロード。売上は手数料を引いてそのまま帝国へ。帝国民は先行配信・限定音源あり（値段はすべて案）。</p>
+</section>
+
+<!-- ===== 104.2 遊技場 ===== -->
+<section id="f1042" class="sec yugi" data-freq="104.2" data-name="遊技場">
+  <header class="sec-head">
+    <span class="freq-tag">104.2</span>
+    <h2><span class="kanji">遊技場</span><span class="en">GAMES &amp; SPECIAL SITES</span></h2>
+  </header>
+  <div class="yugi-grid">
+    <a class="yugi-card game" href="https://cyber-enka.itch.io/kobugin" target="_blank" rel="noopener" data-log="game">
+      <img src="https://img.itch.zone/aW1hZ2UvNTAzMDEzNS8zMDkwOTcyNC5wbmc=/794x1000/IPrPsK.png" alt="こぶし銀座3丁目 電脳芸能事務所" loading="lazy">
+      <div class="yc-body">
+        <span class="yc-kind">ADV ／ 無料・ブラウザ</span>
+        <h3>こぶし銀座3丁目<br>電脳芸能事務所</h3>
+        <p>第一話「雷音こずえのマイクを届けろ！」<br>第二話「ラーメン入魂！消えた最後の一滴」</p>
+        <span class="yc-go">遊ぶ ↗</span>
+      </div>
+    </a>
+    <a class="yugi-card misora" href="https://misora-land.prohamburger.chatgpt.site/" target="_blank" rel="noopener" data-log="misora">
+      <div class="oni" aria-hidden="true">鬼</div>
+      <div class="yc-body">
+        <span class="yc-kind">特設 ／ 1stアルバム</span>
+        <h3>金切みそら<br>サイバー演歌けもの道</h3>
+        <p>全15曲つまみ食い劇場・MV見世物小屋・鬼娘パズル（クリアで秘蔵曲）</p>
+        <span class="yc-go">入る ↗</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ===== 105.9 入国管理局（メンバーシップ） ===== -->
+<section id="f1059" class="sec nyukoku" data-freq="105.9" data-name="入国管理局">
+  <header class="sec-head">
+    <span class="freq-tag">105.9</span>
+    <h2><span class="kanji">入国管理局</span><span class="en">MEMBERSHIP / 帝国民になる</span></h2>
+  </header>
+  <p class="lead">月額で帝国を支える。YouTube の収益に左右されん、本陣の直接の柱。</p>
+  <div class="passes" id="passes"></div>
+  <p class="note">金額と特典はすべて案。実装は Stripe の月額課金（Checkout）に差し替えるだけで動く形にしてある。</p>
+</section>
+
+<!-- ===== 106.6 提灯通り（広告） ===== -->
+<section id="f1066" class="sec chochin" data-freq="106.6" data-name="提灯通り">
+  <header class="sec-head">
+    <span class="freq-tag">106.6</span>
+    <h2><span class="kanji">提灯通り</span><span class="en">SPONSORS / 屋号を吊るす</span></h2>
+  </header>
+  <div class="lanterns" id="lanterns"></div>
+  <div class="ratecard">
+    <div class="rc"><b>提灯</b><span>通りに屋号を1か月吊るす</span><em>案</em></div>
+    <div class="rc"><b>ネオン看板</b><span>本陣トップの大看板</span><em>案</em></div>
+    <div class="rc"><b>番組提供</b><span>こずえが朝の番組で読む「この番組は〜の提供で」</span><em>案</em></div>
+  </div>
+  <p class="note">広告もサイバー演歌界の中で回す。出稿主もここに吊るされた時点で「街の一員」。</p>
+</section>
+
+<footer class="foot">
+  <p class="foot-copy">サイバー演歌が宇宙を救う。</p>
+  <p class="foot-links">
+    <a href="https://www.youtube.com/@cyberenka" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://x.com/cyber_enka" target="_blank" rel="noopener">X</a>
+    <a href="https://cyberenka.bandcamp.com/" target="_blank" rel="noopener">Bandcamp</a>
+    <a href="https://ignition-empire-gate.prohamburger.chatgpt.site/" target="_blank" rel="noopener">引火帝国 公式リンク</a>
+  </p>
+  <p class="foot-demo">これは提案用の試作です。</p>
+</footer>
+
+<!-- ===== 固定：周波数ダイヤル（ナビゲーション） ===== -->
+<nav class="dial" id="dial" aria-label="周波数ダイヤルで移動">
+  <div class="dial-name" id="dialName">放送局</div>
+  <div class="dial-scale" id="dialScale">
+    <div class="needle" id="needle"></div>
+  </div>
+  <button class="snd" id="snd" type="button" aria-pressed="false" title="ダイヤル音">音 切</button>
+</nav>
+
+<div class="toast" id="toast" role="status"></div>
+
+<!-- 入国手形の確認（課金デモ） -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <div class="stamp" id="stamp">入国許可</div>
+    <h3 id="mTitle"></h3>
+    <p id="mBody"></p>
+    <div class="m-extra" id="mExtra"></div>
+    <p class="m-demo" id="mDemo">デモのため、ここで止まります。本番は Stripe の決済画面に移ります。</p>
+    <button type="button" id="mClose">閉じる</button>
+  </div>
+</div>
+
+<div class="logpanel" id="logpanel" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>

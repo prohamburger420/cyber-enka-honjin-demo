@@ -1,0 +1,203 @@
+{
+ "_note": "番組 v2/news.py と同じ鍵 {title, link, date, lane, source}。kind/id/thumb/views はポータル用の追加。2026-12-09 yt-dlp で取得した実データ（再生数はこの日の値、date は未取得）。",
+ "items": [
+  {
+   "title": "トリオ伝説更新中　雷音こずえ×金切みそら【宿命のライバル初デュエット】 #サイバー演歌",
+   "link": "https://www.youtube.com/watch?v=Ld40NtI-l-M",
+   "date": "",
+   "lane": "サイバー演歌",
+   "source": "引火帝国 YouTube",
+   "kind": "video",
+   "id": "Ld40NtI-l-M",
+   "thumb": "https://i.ytimg.com/vi/Ld40NtI-l-M/hqdefault.jpg",
+   "views": 851
+  },
+  {
+   "title": "【MV】麺より長いこの未練 スパゲティ墨須（すみす） #サイバー演歌",
+   "link": "https://www.youtube.com/watch?v=Zr_oIL3rf1Q",
+   "date": "",
+   "lane": "サイバー演歌",
+   "source": "引火帝国 YouTube",
+   "kind": "video",
+   "id": "Zr_oIL3rf1Q",
+   "thumb": "https://i.ytimg.com/vi/Zr_oIL3rf1Q/hqdefault.jpg",
+   "views": 1500
+  },
+  {
+   "title": "テー国日記 総集編",
+   "link": "https://www.youtube.com/watch?v=WGbaXt4_Dw0",
+   "date": "",
+   "lane": "サイバー演歌",
+   "source": "引火帝国 YouTube",
+   "kind": "video",
+   "id": "WGbaXt4_Dw0",
+   "thumb": "https://i.ytimg.com/vi/WGbaXt4_Dw0/hqdefault.jpg",
+   "views": 894
+  },
+  {
+   "title": "サイバー演歌活劇・トラック野郎2027　雷音こずえ #サイバー演歌",
+   "link": "https://www.youtube.com/watch?v=xIFBEsuFh-Q",
+   "date": "",
+   "lane": "サイバー演歌",
+   "source": "引火帝国 YouTube",
+   "kind": "video",
+   "id": "xIFBEsuFh-Q",
+   "thumb": "https://i.ytimg.com/vi/xIFBEsuFh-Q/hqdefault.jpg",
+   "views": null
+  },
+  {
+   "title": "【MV】雷鳴江湖 THUNDER OF JIANGHU 雷音こずえ #サイバー演歌",
+   "link": "https://www.youtube.com/watch?v=gfHrn2eUJ0k",
+   "date": "",
+   "lane": "サイバー演歌",
+   "source": "引火帝国 YouTube",
+   "kind": "video",
+   "id": "gfHrn2eUJ0k",
+   "thumb": "https://i.ytimg.com/vi/gfHrn2eUJ0k/hqdefault.jpg",
+   "views": 5400
+  },
+  {
+   "title": "【MV】ラーメン入魂　ドクター・ペ　#サイバー演歌",
+   "link": "https://www.youtube.com/watch?v=KanaxaJjzWM",
+   "date": "",
+   "lane": "サイバー演歌",
+   "source": "引火帝国 YouTube",
+   "kind": "video",
+   "id": "KanaxaJjzWM",
+   "thumb": "https://i.ytimg.com/vi/KanaxaJjzWM/hqdefault.jpg",
+   "views": 1500
+  },
+  {
+   "title": "【MV】ヤバ寿司　金切みそら　#サイバー演歌 #CYBERENKA",
+   "link": "https://www.youtube.com/watch?v=Ty1Zm8EWuxU",
+   "date": "",
+   "lane": "サイバー演歌",
+   "source": "引火帝国 YouTube",
+   "kind": "video",
+   "id": "Ty1Zm8EWuxU",
+   "thumb": "https://i.ytimg.com/vi/Ty1Zm8EWuxU/hqdefault.jpg",
+   "views": null
+  },
+  {
+   "title": "ゆっくりマグマ＆みそらのサイバー演歌教養講座 Vol.2 #サイバー演歌",
+   "link": "https://www.youtube.com/watch?v=7_WBb3AqzD8",
+   "date": "",
+   "lane": "サイバー演歌",
+   "source": "引火帝国 YouTube",
+   "kind": "video",
+   "id": "7_WBb3AqzD8",
+   "thumb": "https://i.ytimg.com/vi/7_WBb3AqzD8/hqdefault.jpg",
+   "views": 982
+  },
+  {
+   "title": "【MV】ネオンしぐれ CYBER ENKA FUNKY Ver. by 紅阪えな",
+   "link": "https://www.youtube.com/watch?v=n2taCD3ZtCY",
+   "date": "",
+   "lane": "サイバー演歌",
+   "source": "引火帝国 YouTube",
+   "kind": "video",
+   "id": "n2taCD3ZtCY",
+   "thumb": "https://i.ytimg.com/vi/n2taCD3ZtCY/hqdefault.jpg",
+   "views": 16000
+  },
+  {
+   "title": "ゆっくりマグマ＆みそらのサイバー演歌教養講座 Vol.1",
+   "link": "https://www.youtube.com/watch?v=Po9vFcgsypw",
+   "date": "",
+   "lane": "サイバー演歌",
+   "source": "引火帝国 YouTube",
+   "kind": "video",
+   "id": "Po9vFcgsypw",
+   "thumb": "https://i.ytimg.com/vi/Po9vFcgsypw/hqdefault.jpg",
+   "views": 790
+  },
+  {
+   "title": "【MV】ネオンしぐれ ドクター・ペと金切みそら #サイバー演歌",
+   "link": "https://www.youtube.com/watch?v=4mwKNWHRELI",
+   "date": "",
+   "lane": "サイバー演歌",
+   "source": "引火帝国 YouTube",
+   "kind": "video",
+   "id": "4mwKNWHRELI",
+   "thumb": "https://i.ytimg.com/vi/4mwKNWHRELI/hqdefault.jpg",
+   "views": null
+  },
+  {
+   "title": "電脳芸能人紳士録02　マグマ☆シゲル編【第二回】～サイバー演歌MVの悪役俳優の素顔～",
+   "link": "https://www.youtube.com/watch?v=0OrMkzME3UQ",
+   "date": "",
+   "lane": "サイバー演歌",
+   "source": "引火帝国 YouTube",
+   "kind": "video",
+   "id": "0OrMkzME3UQ",
+   "thumb": "https://i.ytimg.com/vi/0OrMkzME3UQ/hqdefault.jpg",
+   "views": 1500
+  },
+  {
+   "title": "[MV] 轟天雷歌/  雷音こずえ #サイバー演歌",
+   "link": "https://www.youtube.com/watch?v=Rp6C3y6CynI",
+   "date": "",
+   "lane": "サイバー演歌",
+   "source": "引火帝国 YouTube",
+   "kind": "video",
+   "id": "Rp6C3y6CynI",
+   "thumb": "https://i.ytimg.com/vi/Rp6C3y6CynI/hqdefault.jpg",
+   "views": 30000
+  },
+  {
+   "title": "【MV】帰ってこいよ  CYBER ENKA FUNKY MIX 紅阪えな",
+   "link": "https://www.youtube.com/watch?v=-zMTqX8UtCY",
+   "date": "",
+   "lane": "サイバー演歌",
+   "source": "引火帝国 YouTube",
+   "kind": "video",
+   "id": "-zMTqX8UtCY",
+   "thumb": "https://i.ytimg.com/vi/-zMTqX8UtCY/hqdefault.jpg",
+   "views": 126000
+  },
+  {
+   "title": "【MV】電脳ながしうた　金切みそら　#サイバー演歌",
+   "link": "https://www.youtube.com/watch?v=atc-uEL90z4",
+   "date": "",
+   "lane": "サイバー演歌",
+   "source": "引火帝国 YouTube",
+   "kind": "video",
+   "id": "atc-uEL90z4",
+   "thumb": "https://i.ytimg.com/vi/atc-uEL90z4/hqdefault.jpg",
+   "views": null
+  },
+  {
+   "title": "【登録者数1万人達成】サイバー演歌伝説/引火帝国オールスターズ",
+   "link": "https://www.youtube.com/watch?v=hXFHYnWJ_iM",
+   "date": "",
+   "lane": "サイバー演歌",
+   "source": "引火帝国 YouTube",
+   "kind": "video",
+   "id": "hXFHYnWJ_iM",
+   "thumb": "https://i.ytimg.com/vi/hXFHYnWJ_iM/hqdefault.jpg",
+   "views": 14000
+  },
+  {
+   "title": "【MV】グルーヴィン幽玄2026 紅阪えな　#サイバー演歌",
+   "link": "https://www.youtube.com/watch?v=6ez5sJPMIyc",
+   "date": "",
+   "lane": "サイバー演歌",
+   "source": "引火帝国 YouTube",
+   "kind": "video",
+   "id": "6ez5sJPMIyc",
+   "thumb": "https://i.ytimg.com/vi/6ez5sJPMIyc/hqdefault.jpg",
+   "views": 10000
+  },
+  {
+   "title": "[MV] おやりなさい（2026）/  雷音こずえ #サイバー演歌",
+   "link": "https://www.youtube.com/watch?v=bkOVObFygAs",
+   "date": "",
+   "lane": "サイバー演歌",
+   "source": "引火帝国 YouTube",
+   "kind": "video",
+   "id": "bkOVObFygAs",
+   "thumb": "https://i.ytimg.com/vi/bkOVObFygAs/hqdefault.jpg",
+   "views": 7100
+  }
+ ]
+}
