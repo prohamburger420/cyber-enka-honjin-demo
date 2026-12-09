@@ -136,7 +136,7 @@ main,.foot{position:relative;z-index:2}
 .deck{width:min(700px,104%);margin-top:22px;position:relative;border-radius:10px;padding:16px 18px 14px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:end;
   background:linear-gradient(180deg,#24202a,#0d0b10 55%,#060508);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.8),0 0 0 1px #000,0 0 0 3px #3a3440,0 24px 50px rgba(0,0,0,.75),0 0 40px -10px var(--momo);
-  transform:rotateX(10deg);transform-origin:top}
+  transform:rotateX(5deg);transform-origin:top}
 .deck-slot{position:relative;width:132px;height:120px;clip-path:inset(-400px -60px 0 -60px)} /* 下だけ切る：差した8トラは口から下が見えない */
 .cart-radio{--w:112px;--c:var(--ember);position:absolute;left:10px;bottom:18px;z-index:1}
 .cart-radio .label{background:linear-gradient(160deg,#c8102e,#5a0612)}
@@ -211,11 +211,15 @@ main,.foot{position:relative;z-index:2}
 .bzd-parts b{color:var(--ink);font-family:var(--f-dot);font-weight:400}
 .chart-how{font-size:13px;color:var(--muted);margin:18px 0 0;max-width:62em}
 .rack-wrap{min-width:0}
-.rack{display:flex;gap:0;padding:30px 30px 40px 10px;overflow-x:auto;overflow-y:visible;perspective:900px;scrollbar-width:thin;scrollbar-color:#5a3a4a transparent;
+.rack{display:flex;gap:0;padding:24px 20px 40px 10px;overflow-x:auto;overflow-y:visible;perspective:900px;scrollbar-width:thin;scrollbar-color:#5a3a4a transparent;
   background:linear-gradient(180deg,transparent 84%,#2a1c14 84% 88%,#120c08 88%,transparent 96%)}
-.rack .slot{flex:0 0 auto;margin-right:-62px;transform:rotateY(42deg);transform-origin:left center;transition:transform .35s cubic-bezier(.2,.9,.25,1.2),margin .35s;position:relative}
-.rack .slot:hover,.rack .slot:focus-within{transform:rotateY(0) translateZ(60px) translateY(-14px);margin-right:10px;z-index:5}
-.rack .eight{--w:150px}
+.rack .slot{flex:0 0 auto;margin-right:18px;transition:transform .3s cubic-bezier(.2,.9,.25,1.2);position:relative} /* 正面向き・重ねない（斜めは読めんかった） */
+.rack .slot:hover,.rack .slot:focus-within{transform:translateY(-12px);z-index:5}
+.rack .eight{--w:170px}
+.rack .eight .reel{width:44%;left:28%;top:10%}
+.rack .eight .label{height:58%}
+.rack .eight .label b{font-size:13.5px}
+.rack .eight .label i{font-size:11px}
 .rack .fuda{position:absolute;right:-6px;top:22%;z-index:2}
 .rack-hint{font-family:var(--f-syuku);font-size:13px;color:var(--muted);margin:0;text-align:right}
 .fuda{font-family:var(--f-syuku);font-size:12px;background:var(--shu);color:#fff;border:0;cursor:pointer;writing-mode:vertical-rl;
@@ -232,8 +236,8 @@ main,.foot{position:relative;z-index:2}
 .screen.open .screen-idle{animation:curtain .7s forwards}
 @keyframes curtain{to{transform:scaleY(0);transform-origin:top;opacity:0}}
 .stack{display:flex;flex-direction:column;max-height:520px;overflow-y:auto;padding:10px 10px 30px;perspective:800px}
-.stack .eight{--w:100%;aspect-ratio:auto;height:64px;margin-bottom:-14px;border-radius:6px;transform:rotateX(38deg);transform-origin:bottom}
-.stack .eight:hover,.stack .eight[aria-current="true"]{transform:rotateX(0) translateX(-14px);margin-bottom:6px;z-index:2}
+.stack .eight{--w:100%;aspect-ratio:auto;height:64px;margin-bottom:8px;border-radius:6px;flex:none}
+.stack .eight:hover,.stack .eight[aria-current="true"]{transform:translateX(-10px);z-index:2}
 .stack .eight .reel{display:none}
 .stack .eight .label{left:0;right:0;top:0;bottom:0;height:auto;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding-left:10px}
 .stack .eight .label img{position:static;width:52px;height:40px;border-radius:2px;flex:none}
@@ -252,7 +256,7 @@ main,.foot{position:relative;z-index:2}
 .vending{max-width:820px;margin:0 auto;border-radius:20px 20px 10px 10px;padding:16px;position:relative;
   background:linear-gradient(90deg,#6e0818,#c8102e 12% 88%,#6e0818);
   box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 0 0 3px #2b0007,0 40px 80px rgba(0,0,0,.7),0 0 70px rgba(200,16,46,.4);
-  transform:perspective(1400px) rotateY(-6deg)}
+  }
 .vm-top{display:flex;align-items:center;gap:12px;background:#120408;border-radius:10px;padding:8px 14px;margin-bottom:12px;box-shadow:inset 0 0 14px #000}
 .vm-logo{font-family:var(--f-fude);font-size:44px;line-height:1;color:var(--kin);text-shadow:0 0 14px var(--kin)}
 .vm-copy-wrap{flex:1;overflow:hidden}
@@ -282,9 +286,9 @@ main,.foot{position:relative;z-index:2}
 .posters{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;perspective:1200px;padding:10px 0 20px}
 .poster{position:relative;width:min(360px,100%);aspect-ratio:3/4;text-decoration:none;overflow:hidden;border-radius:3px;
   box-shadow:0 0 0 6px #f1e6cf,0 30px 50px rgba(0,0,0,.7);transition:transform .4s cubic-bezier(.2,.9,.25,1.2)}
-.poster.game{transform:rotateY(14deg) rotate(-2deg)}
-.poster.misora{transform:rotateY(-14deg) rotate(2deg)}
-.poster:hover{transform:rotateY(0) rotate(0) translateZ(30px)}
+.poster.game{transform:rotate(-1.5deg)}
+.poster.misora{transform:rotate(1.5deg)}
+.poster:hover{transform:rotate(0) translateY(-8px)}
 .poster img{width:100%;height:100%;object-fit:cover}
 .oni{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-fude);font-size:180px;color:#fff;
   background:radial-gradient(circle,#fa258c,#3a0420 70%);text-shadow:0 0 30px #ffe247}
@@ -339,7 +343,7 @@ body.lit .lantern:not(.empty) .body{box-shadow:0 0 60px #ffd23f;filter:brightnes
 .flow b{display:block;font-family:var(--f-fude);font-weight:400;font-size:24px;color:var(--ink)}
 .daifuku{max-width:980px;margin:0 auto;padding:26px 24px 22px;color:#1d0f06;border-radius:3px;overflow-x:auto;
   background:linear-gradient(90deg,rgba(0,0,0,.06),transparent 4% 96%,rgba(0,0,0,.08)),linear-gradient(#f2e7cf,#e9dbb9);
-  box-shadow:0 0 0 2px #1d0f06,0 30px 60px rgba(0,0,0,.6);transform:perspective(1600px) rotateX(6deg)}
+  box-shadow:0 0 0 2px #1d0f06,0 30px 60px rgba(0,0,0,.6)}
 .df-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;border-bottom:2px solid #1d0f06;padding-bottom:8px;margin-bottom:6px}
 .df-head h3{margin:0;font-family:var(--f-fude);font-weight:400;font-size:30px}
 .df-head small{font-family:var(--f-dot);font-size:11px;color:#7a4a1a}
@@ -445,7 +449,7 @@ body.lit .lantern:not(.empty) .body{box-shadow:0 0 60px #ffd23f;filter:brightnes
   .bz .tt{height:200px}
   .bz-detail{grid-template-columns:80px minmax(0,1fr)}
   .bz-detail img{width:80px}
-  .rack .eight{--w:124px}
+  .rack .eight{--w:148px}
   .theater{grid-template-columns:1fr}
   .stack{max-height:360px}
   .vending{transform:none}
