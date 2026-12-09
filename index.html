@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=Yuji+Syuku&family=Yuji+Boku&family=Shippori+Mincho+B1:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -25,7 +25,7 @@
   <div class="floor" aria-hidden="true"></div>
   <div class="hero-grid">
     <h1 class="honjin" aria-label="サイバー演歌 本陣">
-      <span class="tate ink" data-glitch="本陣">本陣</span><span class="rakkan" aria-hidden="true">引火</span>
+      <span class="tate ink" data-ink data-glitch="本陣">本陣</span><span class="rakkan" aria-hidden="true">引火</span>
       <span class="sub">サイバー演歌<br>こぶし銀座三丁目</span>
     </h1>
 
@@ -59,7 +59,7 @@
 <section id="f1013" class="sec kawaraban" data-freq="101.3" data-name="瓦版">
   <header class="sec-head">
     <span class="freq-tag">101.3</span>
-    <h2><span class="kanji">瓦版</span><span class="en">KAWARABAN / いま街で起きとること</span></h2>
+    <h2><span class="kanji" data-ink>瓦版</span><span class="en">KAWARABAN / いま街で起きとること</span></h2>
   </header>
   <div class="heat-wrap">
     <div class="heat-title">街の熱 <small>再生数から算出</small></div>
@@ -73,7 +73,7 @@
 <section id="f1025" class="sec eisha" data-freq="102.5" data-name="映写小屋">
   <header class="sec-head">
     <span class="freq-tag">102.5</span>
-    <h2><span class="kanji">映写小屋</span><span class="en">MV THEATER</span></h2>
+    <h2><span class="kanji" data-ink>映写小屋</span><span class="en">MV THEATER</span></h2>
   </header>
   <div class="theater">
     <div class="screen" id="screen"><div class="screen-idle">演目を選ぶと幕が開く</div></div>
@@ -90,7 +90,7 @@
 <section id="f1037" class="sec chokubai" data-freq="103.7" data-name="魂直売所">
   <header class="sec-head">
     <span class="freq-tag">103.7</span>
-    <h2><span class="kanji">魂直売所</span><span class="en">TAMASHII DIRECT / 楽曲の直売</span></h2>
+    <h2><span class="kanji" data-ink>魂直売所</span><span class="en">TAMASHII DIRECT / 楽曲の直売</span></h2>
   </header>
   <div class="vending">
     <div class="vm-top"><span class="vm-logo">魂</span><span class="vm-copy-wrap"><span class="vm-copy">つめた〜い電子音 あったか〜い情念</span></span></div>
@@ -104,7 +104,7 @@
 <section id="f1042" class="sec yugi" data-freq="104.2" data-name="遊技場">
   <header class="sec-head">
     <span class="freq-tag">104.2</span>
-    <h2><span class="kanji">遊技場</span><span class="en">GAMES &amp; SPECIAL SITES</span></h2>
+    <h2><span class="kanji" data-ink>遊技場</span><span class="en">GAMES &amp; SPECIAL SITES</span></h2>
   </header>
   <div class="yugi-grid">
     <a class="yugi-card game" href="https://cyber-enka.itch.io/kobugin" target="_blank" rel="noopener" data-log="game">
@@ -132,7 +132,7 @@
 <section id="f1059" class="sec nyukoku" data-freq="105.9" data-name="入国管理局">
   <header class="sec-head">
     <span class="freq-tag">105.9</span>
-    <h2><span class="kanji">入国管理局</span><span class="en">MEMBERSHIP / 帝国民になる</span></h2>
+    <h2><span class="kanji" data-ink>入国管理局</span><span class="en">MEMBERSHIP / 帝国民になる</span></h2>
   </header>
   <p class="lead">月額で帝国を支える。YouTube の収益に左右されん、本陣の直接の柱。</p>
   <div class="passes" id="passes"></div>
@@ -143,7 +143,7 @@
 <section id="f1066" class="sec chochin" data-freq="106.6" data-name="提灯通り">
   <header class="sec-head">
     <span class="freq-tag">106.6</span>
-    <h2><span class="kanji">提灯通り</span><span class="en">SPONSORS / 屋号を吊るす</span></h2>
+    <h2><span class="kanji" data-ink>提灯通り</span><span class="en">SPONSORS / 屋号を吊るす</span></h2>
   </header>
   <div class="lanterns" id="lanterns"></div>
   <div class="ratecard">
@@ -190,6 +190,7 @@
 
 <div class="logpanel" id="logpanel" hidden></div>
 
-<script src="app.js"></script>
+<script src="app.js?v=4"></script>
+<script src="ink.js?v=4"></script>
 </body>
 </html>
