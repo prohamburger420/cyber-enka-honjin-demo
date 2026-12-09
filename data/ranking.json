@@ -2,7 +2,7 @@
  "_note": "サイバー演歌番付（週間）。ranking/rank.py が書く。決まりは rank.py の先頭と weights.json。",
  "week": "2026-W50",
  "period": "2026-12-07〜2026-12-13",
- "made": "2026-12-09T17:11+09:00",
+ "made": "2026-12-09T17:29+09:00",
  "kind": "速報",
  "weights": {
   "youtube": 35,

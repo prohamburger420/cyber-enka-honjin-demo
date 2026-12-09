@@ -7,19 +7,24 @@
 <title>サイバー演歌 本陣｜提案デモ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Yuji+Syuku&family=Yuji+Boku&family=Shippori+Mincho+B1:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Yuji+Syuku&family=Yuji+Boku&family=Shippori+Mincho+B1:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
 
 <div class="demo-band">提案用デモ（試作・非公式）｜課金・広告・会員はまだ動きません。チャットの反応はサンプルの書き込みで動かしています。数字と映像はYouTube・Bandcampの公開情報（2026-12-09時点）</div>
 
-<!-- 祭馬町 こぶし銀座三丁目：ページの後ろにずっとある夜の商店街。スクロールで奥へ歩く -->
-<div class="town" id="town" aria-hidden="true"><div class="cam" id="cam"></div><div class="haze"></div></div>
+<!-- 祭馬町：背景はプロハンさんのゲーム『こぶし銀座3丁目 電脳芸能事務所』の背景画（itch.io の公開ビルドを直接参照）。スクロールで奥へ歩く -->
+<div class="town" id="town" aria-hidden="true">
+  <div class="scene" data-from="housou" data-img="art-v3/street-v3.png"></div>
+  <div class="scene" data-from="yugi" data-img="art-v3/station-v3.png"></div>
+  <div class="scene" data-from="chochin" data-img="art-v3/ending-aerial-v1.png"></div>
+  <div class="petals" id="petals"></div><div class="haze"></div>
+</div>
 
 <main>
 <!-- ===== 100.8 放送局 ===== -->
-<section id="f1008" class="sec hero" data-name="放送局" data-short="放送">
+<section id="housou" class="sec hero" data-name="放送局" data-short="放送">
   <h1 class="honjin" aria-label="サイバー演歌 本陣">
     <span class="tate" data-ink>本陣</span><span class="rakkan" aria-hidden="true">引火</span>
     <span class="sub">昭和百年代　祭馬町<br>こぶし銀座三丁目</span>
@@ -43,6 +48,7 @@
         <div class="deck-meta"><span class="onair" id="onair">● ON AIR</span><small>24時間 ずっと鳴っとる</small></div>
       </div>
     </div>
+    <button class="req-btn" id="reqBtn" type="button"><b>リクエスト札</b><span>お金を払って、かけたい曲をラジオでかける</span></button>
     <div class="tryline">
       <label for="tryIn">チャットのつもりで打ってみて</label>
       <form id="tryForm"><input id="tryIn" maxlength="60" placeholder="こぶし／8888／祝／ネオンしぐれ"><button type="submit">送る</button></form>
@@ -59,7 +65,7 @@
 </section>
 
 <!-- ===== 101.3 瓦版 ===== -->
-<section id="f1013" class="sec kawaraban" data-name="瓦版" data-short="瓦版">
+<section id="kawaraban" class="sec kawaraban" data-name="瓦版" data-short="瓦版">
   <header class="sec-head"><h2><span class="kanji" data-ink>瓦版</span><span class="en">いま街で起きとること</span></h2></header>
   <div class="chart" id="chart">
     <div class="chart-head">
@@ -75,21 +81,21 @@
 </section>
 
 <!-- ===== 102.5 映写小屋 ===== -->
-<section id="f1025" class="sec eisha" data-name="映写小屋" data-short="映写">
-  <header class="sec-head"><h2><span class="kanji" data-ink>映写小屋</span><span class="en">MV THEATER</span></h2></header>
+<section id="eisha" class="sec eisha" data-name="映写小屋" data-short="映写">
+  <header class="sec-head"><h2><span class="kanji" data-ink>映写小屋</span><span class="en">ミュージックビデオとカラオケ</span></h2></header>
   <div class="theater">
-    <div class="screen" id="screen"><div class="screen-idle">8トラを選ぶと幕が開く</div></div>
+    <div class="screen" id="screen"><div class="screen-idle">演目を選ぶと幕が開く</div></div>
     <div class="stack" id="playbill"></div>
   </div>
   <div class="karaoke-bar">
-    <button class="karaoke-btn" id="karaokeBtn" type="button" aria-pressed="false">🎤 カラオケモード</button>
+    <button class="karaoke-btn" id="karaokeBtn" type="button" aria-pressed="false"><span class="uta" aria-hidden="true">唄</span>カラオケモード</button>
     <span class="karaoke-state" id="karaokeState"></span>
   </div>
   <p class="note">MV には歌詞が映っとるから、音だけ「声を抜いた版」に差し替えればそのままカラオケになる。声を抜くのは夜のバッチ（AI分離）でまとめてやって、できた曲から順にここで切り替わる。</p>
 </section>
 
 <!-- ===== 103.7 魂直売所 ===== -->
-<section id="f1037" class="sec chokubai" data-name="魂直売所" data-short="直売">
+<section id="chokubai" class="sec chokubai" data-name="魂直売所" data-short="直売">
   <header class="sec-head"><h2><span class="kanji" data-ink>魂直売所</span><span class="en">楽曲の直売</span></h2></header>
   <div class="vending">
     <div class="vm-top"><span class="vm-logo">魂</span><span class="vm-copy-wrap"><span class="vm-copy">つめた〜い電子音　あったか〜い情念　8トラ一本から</span></span></div>
@@ -101,7 +107,7 @@
 </section>
 
 <!-- ===== 104.2 遊技場 ===== -->
-<section id="f1042" class="sec yugi" data-name="遊技場" data-short="遊技">
+<section id="yugi" class="sec yugi" data-name="遊技場" data-short="遊技">
   <header class="sec-head"><h2><span class="kanji" data-ink>遊技場</span><span class="en">ゲームと特設</span></h2></header>
   <div class="posters">
     <a class="poster game" href="https://cyber-enka.itch.io/kobugin" target="_blank" rel="noopener" data-log="game">
@@ -116,7 +122,7 @@
 </section>
 
 <!-- ===== 105.9 入国管理局 ===== -->
-<section id="f1059" class="sec nyukoku" data-name="入国管理局" data-short="入国">
+<section id="nyukoku" class="sec nyukoku" data-name="入国管理局" data-short="入国">
   <header class="sec-head"><h2><span class="kanji" data-ink>入国管理局</span><span class="en">月額で帝国民になる</span></h2></header>
   <p class="lead">YouTube の収益に左右されん、本陣の直接の柱。</p>
   <div class="fuda-wall" id="passes"></div>
@@ -124,7 +130,7 @@
 </section>
 
 <!-- ===== 106.6 提灯通り ===== -->
-<section id="f1066" class="sec chochin" data-name="提灯通り" data-short="提灯">
+<section id="chochin" class="sec chochin" data-name="提灯通り" data-short="提灯">
   <header class="sec-head"><h2><span class="kanji" data-ink>提灯通り</span><span class="en">屋号を吊るす</span></h2></header>
   <div class="lanterns" id="lanterns"></div>
   <ul class="shinagaki">
@@ -165,6 +171,15 @@
   <button class="snd" id="snd" type="button" aria-pressed="false" title="音">音 切</button>
 </nav>
 
+<!-- 案内係：プロハンさんが見るとき、大事な点から順に連れて回る -->
+<button class="guide-btn" id="guideBtn" type="button" aria-expanded="false" aria-controls="guide"><b>案内</b><span>三分でひと回り</span></button>
+<aside class="guide" id="guide" hidden aria-label="案内係">
+  <div class="g-head"><b>案内係 こずえ</b><small>いまは用意した答え。本番は AI につないで、何を聞いても答える</small><button type="button" id="guideClose" aria-label="閉じる">×</button></div>
+  <div class="g-body" id="guideBody"></div>
+  <div class="g-nav"><button type="button" id="gPrev">← 前</button><span id="gPos"></span><button type="button" id="gNext">次 →</button></div>
+  <div class="g-chips" id="gChips"></div>
+</aside>
+
 <div class="fx" id="fx" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -181,6 +196,6 @@
 
 <div class="logpanel" id="logpanel" hidden></div>
 
-<script src="app.js?v=13"></script>
+<script src="app.js?v=20"></script>
 </body>
 </html>

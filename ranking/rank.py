@@ -5,6 +5,8 @@ nordw 2026-12-09「1プラットフォームの再生回数だけでなく SNS�
 
 使い方:  python ranking/rank.py            → data/ranking.json を書く（ページが読む）
          python ranking/rank.py --check    → 計算の決まりを自分で確かめる（下の check()）
+         python ranking/rank.py --confirm --day 前の週の日付 → その週を確定して data/ranking-history/ に残す
+           ★この歴史が本陣の財産。3年で約150週分。重みを変えても過去の週は当時の重みのまま残る。
 
 ■ 点の決め方（「持ち点の山分け」方式）
   所（source）ごとに持ち点を決めて、その週その所での「量」の割合で曲に山分けする。
@@ -219,6 +221,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--day", help="この日を含む週を集計（既定：今日 JST）")
+    ap.add_argument("--confirm", action="store_true", help="その週の番付を確定として data/ranking-history/ に残す（毎週月曜に前の週の分を）")
     a = ap.parse_args()
     if a.check:
         check()
@@ -226,5 +229,11 @@ if __name__ == "__main__":
         day = dt.date.fromisoformat(a.day) if a.day else dt.datetime.now(JST).date()
         out = build(day)
         (DATA / "ranking.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+        if a.confirm:
+            # 歴史として残す分。点の内訳と、その週に使った重みも一緒に残す（あとで重みを変えても過去は変わらない）
+            keep = {"week": out["week"], "period": out["period"], "weights": out["weights"], "sources": out["sources"],
+                    "entries": [{k: e[k] for k in ("id", "key", "title", "artist", "rank", "points", "parts")} for e in out["entries"]]}
+            (DATA / "ranking-history" / f"{out['week']}.json").write_text(json.dumps(keep, ensure_ascii=False, indent=1), encoding="utf-8")
+            print("確定:", out["week"])
         for e in out["entries"][:10]:
             print(f"{e['rank']:>2} {e['points']:>8.1f}  {e['title']}／{e['artist']}  {e['parts']}")

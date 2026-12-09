@@ -38,6 +38,13 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const cleanTitle = t => t.replace(/【MV】|\[MV\]|\s*#\S+/g, "").trim();
 // 曲名の芯（チャットのリクエスト判定に使う）：「【MV】ネオンしぐれ CYBER ENKA…」→「ネオンしぐれ」
 const titleKey = t => cleanTitle(t).split(/[\s/／]/)[0];
+// 「ネオンしぐれ CYBER ENKA FUNKY Ver. by 紅阪えな」→ ["ネオンしぐれ CYBER ENKA FUNKY Ver.", "紅阪えな"]（ranking/rank.py と同じ決まり）
+const ARTISTS = ["紅阪えな", "雷音こずえ", "金切みそら", "ドクター・ペ", "スパゲティ墨須（すみす）", "呼魂ひかり"];
+function splitArtist(title) {
+  let t = cleanTitle(title); const found = ARTISTS.filter(a => t.includes(a));
+  found.forEach(a => { t = t.replace(a, ""); });
+  return [t.trim().replace(/\s+by$|[/／]$|と$/, "").trim(), found.join("・")];
+}
 
 // ---------- 音：既定は切。押したら鳴る ----------
 let soundOn = false, actx = null;
@@ -79,57 +86,44 @@ function eight({ tag = "button", art, title, sub, color, key, onclick, cls = "" 
   if (color) n.style.setProperty("--c", color);
   return n;
 }
-const NEON = ["#ff2d95", "#3ff3ff", "#ffd23f", "#ff3b1f", "#b06bff", "#7cff9b"];
+// 紙吹雪・花火の色：朱・金・白（祝いの紙の色）。流行りのネオン色は使わない
+const NEON = ["#e8381c", "#e9c46a", "#f4efe4", "#c8102e", "#f0a04b", "#fff7e0"];
 
-// ---------- 祭馬町 こぶし銀座三丁目（後ろの3D商店街）----------
-// 両側に店の正面、店ごとに袖看板、通りの上に提灯の電線。スクロールすると奥へ歩く（ずっと続く）。
-// 店の名前は帝国とこぶし銀座の世界に出てくるもの＋ふつうの商店街の店だけ（実在の店は使わない）。
-const TOWN = {
-  W: 640, G: 170, S: 300, FW: 280,
-  left: [["引火帝国", "電脳芸能"], ["ラーメン入魂", "入魂"], ["純喫茶", "喫茶"], ["ヤバ寿司", "寿司"], ["銭湯", "ゆ"], ["質", "質"], ["スナック", "酒場"], ["八トラ堂", "八トラ"]],
-  right: [["こぶし銀座", "三丁目"], ["映写小屋", "映画"], ["魂直売所", "魂"], ["遊技場", "遊技"], ["やばさ商店", "やばさ"], ["カラオケ", "唄"], ["たばこ", "たばこ"], ["本陣", "本陣"]],
-};
-const townEls = []; let zcam = 0, pan = 0;
+// ---------- 祭馬町（後ろの街）----------
+// 背景はプロハンさんのゲーム『こぶし銀座3丁目 電脳芸能事務所』の背景画。itch.io の公開ビルドを直接参照している
+// （デモ用。ビルドを上げ直すと URL が変わって消える。本番は軽い形式に縮めて本陣側に置く）。
+// 1枚 3MB ほどあるので、最初は通りの1枚だけ読み、残りは近づいてから読む。
+const ART = "https://html-classic.itch.zone/html/19658886/assets/production/";
+const scenes = [...document.querySelectorAll(".scene")];
+let px = 0, py = 0;
 function buildTown() {
-  const cam = $("#cam"), { W, G, S, FW } = TOWN, N = TOWN.left.length;
-  const span = N * S * 2;
-  const put = (node, x, y, z, rot = "") => { node._p = { x, y, z, rot }; cam.append(node); townEls.push(node); };
-  const ground = el("div", { class: "ground" });
-  ground.style.transform = `translate3d(${-W / 2}px,${G}px,600px) rotateX(-90deg)`;
-  cam.append(ground);
-  for (let k = 0; k < N * 2; k++) {
-    const z = -k * S, i = k % N, h = 250 + ((k * 73) % 5) * 26;
-    for (const side of ["L", "R"]) {
-      const [name, sode] = TOWN[side === "L" ? "left" : "right"][(i + (side === "R" ? 3 : 0)) % N];
-      const nc = NEON[(k + (side === "R" ? 2 : 0)) % NEON.length];
-      const f = el("div", { class: `fac ${side}` },
-        el("div", { class: "ban" }, name),
-        k % 3 === 1 ? el("div", { class: "noren" }, el("i"), el("i"), el("i"), el("i")) : null,
-        el("div", { class: "win" + (k % 4 === 3 ? " dark" : "") }));
-      f.style.cssText = `width:${FW}px;height:${h}px;--nc:${nc}`;
-      if (side === "L") put(f, -W / 2, G - h, z, "rotateY(90deg)");
-      else put(f, W / 2, G - h, z - FW, "rotateY(-90deg)");
-      const sd = el("div", { class: "sode" }, sode);
-      sd.style.setProperty("--nc", nc);
-      put(sd, side === "L" ? -W / 2 + 4 : W / 2 - 58, G - h + 30, z - 12);
-    }
-    if (k % 2 === 0) {
-      const w = el("div", { class: "wire" }, ...Array.from({ length: 9 }, () => el("i")));
-      put(w, -W / 2, G - 390, z - S / 2);
-    }
+  const load = sc => { if (!sc.dataset.loaded) { sc.style.backgroundImage = `url("${ART}${sc.dataset.img}")`; sc.dataset.loaded = "1"; } };
+  load(scenes[0]);
+  // 花びら（ゲームの表紙にも舞っとる桜）
+  if (!reduced) for (let i = 0; i < 16; i++) {
+    const p = el("i"); p.style.cssText = `left:${Math.random() * 100}vw;--d:${9 + Math.random() * 9}s;--dl:${-Math.random() * 18}s;--x:${-60 - Math.random() * 200}px;transform:scale(${.6 + Math.random() * .8})`;
+    $("#petals").append(p);
   }
   const frame = () => {
-    for (const n of townEls) {
-      const p = n._p;
-      const zz = ((p.z + zcam) % span + span) % span - (span - 420); // 手前を通り過ぎた店は奥に回る
-      n.style.transform = `translate3d(${p.x}px,${p.y}px,${zz}px) ${p.rot}`;
-    }
-    cam.style.transform = `rotateY(${pan}deg)`;
+    const y = scrollY + innerHeight * .5;
+    const tops = scenes.map(sc => document.getElementById(sc.dataset.from).offsetTop);
+    let k = 0; tops.forEach((t, i) => { if (y >= t) k = i; });
+    if (scenes[k + 1] && y > tops[k + 1] - innerHeight * 1.5) load(scenes[k + 1]);   // 次の場面は手前で読んでおく
+    scenes.forEach((sc, i) => {
+      sc.classList.toggle("on", i === k);
+      if (i !== k) return;
+      load(sc);
+      const end = tops[i + 1] ?? document.body.scrollHeight;
+      const t = Math.max(0, Math.min(1, (y - tops[i]) / (end - tops[i])));   // その場面の中でどこまで歩いたか
+      sc.style.setProperty("--z", (1 + t * .35).toFixed(3));                 // 奥へ寄る
+    });
+    scenes.forEach(sc => { sc.style.setProperty("--px", `${px}px`); sc.style.setProperty("--py", `${py}px`); });
   };
   let raf = 0;
   const req = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; frame(); }); };
-  addEventListener("scroll", () => { zcam = scrollY * .75; req(); }, { passive: true });
-  if (!reduced) addEventListener("pointermove", e => { pan = (e.clientX / innerWidth - .5) * 6; req(); }, { passive: true });
+  addEventListener("scroll", req, { passive: true });
+  addEventListener("resize", req);
+  if (!reduced) addEventListener("pointermove", e => { px = (e.clientX / innerWidth - .5) * -14; py = (e.clientY / innerHeight - .5) * -8; req(); }, { passive: true });
   frame();
 }
 
@@ -164,12 +158,11 @@ const SAMPLE = [
   { text: "おはようございます！" }, { text: "こぶし効いてる〜" }, { text: "8888888" },
   { text: "ネオンしぐれ流して！" }, { text: "祝 チャンネル登録1万人" }, { text: "提灯きれいやね" },
   { kind: "super", amount: 500, text: "いつも元気もらってます" }, { text: "こずえの声で起きた" },
-  { text: "雷鳴江湖リクエスト" }, { text: "こぶし！こぶし！" }, { text: "👏👏👏" }, { text: "今日も街があったかい" },
+  { text: "雷鳴江湖リクエスト" }, { text: "こぶし！こぶし！" }, { text: "拍手！！" }, { text: "今日も街があったかい" },
 ];
 const recent = [];   // 直近1分の書き込み時刻（街の明るさに使う）
 const titleKeys = new Map(); // 曲名の芯 → 表示名
-let heroVisible = true;
-new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; }).observe($("#f1008"));
+const SONGS = [];            // リクエストできる曲（MV の曲と直売所のシングル）
 
 function ingest(m, src = "sample") {
   const text = String(m.text || "").slice(0, 80);
@@ -177,16 +170,8 @@ function ingest(m, src = "sample") {
   // 1) デッキの電光に流す
   const led = $("#ledText"); led.textContent = (m.kind === "super" ? `【おひねり ¥${m.amount}】` : "") + text;
   led.style.animation = "none"; void led.offsetWidth; led.style.animation = "";
-  // 2) 放送局が見えている間は、画面を書き込みが横切る
-  if (heroVisible && !reduced) {
-    const b = el("div", { class: "bubble" }, text);
-    b.style.cssText = `left:100vw;top:${8 + Math.random() * 30}vh`;
-    $("#fx").append(b); setTimeout(() => b.remove(), 5200);
-  }
-  // 3) 街のどこかの袖看板が一瞬明るくなる
-  const sodes = townEls.filter(n => n.classList.contains("sode"));
-  const s = sodes[Math.floor(Math.random() * sodes.length)];
-  s?.classList.add("flash"); setTimeout(() => s?.classList.remove("flash"), 500);
+  // 3) 書き込みが来るたび、街の灯がひと瞬き
+  const town = $("#town"); town.classList.add("blink"); setTimeout(() => town.classList.remove("blink"), 350);
   // 4) 書き込みが多いほど街が明るい（1分で12件を上限）
   const now = Date.now(); recent.push(now);
   while (recent.length && now - recent[0] > 60000) recent.shift();
@@ -199,7 +184,7 @@ function ingest(m, src = "sample") {
   if (m.kind === "super" || /おひねり/.test(text)) { fired.push("ohineri"); ohineri(m.amount); }
   for (const [k, name] of titleKeys) if (text.includes(k)) {
     fired.push("request:" + k);
-    document.querySelectorAll(`.eight[data-key="${CSS.escape(k)}"]`).forEach(e => { e.classList.remove("req"); void e.offsetWidth; e.classList.add("req"); });
+    document.querySelectorAll(`[data-key="${CSS.escape(k)}"]`).forEach(e => { e.classList.remove("req"); void e.offsetWidth; e.classList.add("req"); });
     toast(`リクエスト：${name}　（棚と映写小屋の8トラが光っとる）`);
     break;
   }
@@ -255,6 +240,74 @@ $("#tryForm").addEventListener("submit", e => {
   ingest({ text: v }, "try"); $("#tryIn").value = "";
 });
 
+// ---------- リクエスト札：お金を払って、かけたい曲を24時間ラジオでかける ----------
+// 送出（局の RadioDJ）への載せ方（2026-12-09 に調べた範囲）:
+//  A. いまの朝の番組と同じ道＝時刻つきの M3U を RadioDJ のイベントが「先頭に」読み込む。実績のある道。
+//     → 「毎時のリクエスト枠」にまとめれば確実。こずえが名前とひと言を読んでから曲、も今の台本生成で作れる。
+//  B. RadioDJ 自前のリクエスト機能（requests 表＋Online Requests プラグイン）。すぐかかるが、
+//     外から書いた依頼が拾われるかは未確認（フォーラムに答えが無い）。局のPCで一度試す必要がある。
+//  C. REST の LoadTrackToTop は 2.0.4.x で失敗の報告があり、あてにしない。
+const REQ_PRICE = 300; // 案
+$("#reqBtn").addEventListener("click", () => {
+  const sel = el("select", { "aria-label": "かけたい曲" }, ...SONGS.map(t => el("option", {}, t)));
+  const name = el("input", { placeholder: "呼ばれたい名前（こずえが読む）", maxlength: "20" });
+  const msg = el("input", { placeholder: "ひと言（40字まで）", maxlength: "40" });
+  const pay = el("button", { type: "button", onclick: () => {
+    stampAgain("受付");
+    $("#mBody").textContent = `「${sel.value}」を次のリクエスト枠でかける。${name.value ? name.value + "さん、" : ""}こずえが名前を読んでから流すよ。`;
+    pay.replaceWith(el("span", { class: "m-dl" }, "次の枠：毎時30分（案）"));
+    ingest({ text: `${sel.value} リクエスト`, kind: "super", amount: REQ_PRICE }, "request");
+    log("request_pay", { song: sel.value, hasName: !!name.value, hasMsg: !!msg.value });
+  } }, `¥${REQ_PRICE} 払ってリクエスト`);
+  openModal({ stamp: "リクエスト", title: "ラジオにリクエスト", body: "局にある曲から選ぶ。こずえが名前とひと言を読んで、その曲をかける。",
+    extra: [el("div", { class: "req-form" }, "かけたい曲", sel, name, msg), el("div", { class: "m-row" }, pay)],
+    demo: "デモのためここで止まります。値段は案。本番は決済のあと、局の送出ソフトに「毎時のリクエスト枠」として載せる。" });
+  log("request_open");
+});
+
+// ---------- 案内係：大事な点から順に連れて回る ----------
+// いまは用意した答えを出すだけ（AI ではない）。本番は AI につないで、番付・帳場・放送の中身を聞けるようにする。
+const TOUR = [
+  ["housou", "ここが本陣", `<p>YouTube の収益が止まっても、<b>お客さんの名簿・売上・曲・番付</b>は本陣に残る。それがこの場所の役目。</p><p>柱は三本。順に案内するね。</p>`],
+  ["nyukoku", "柱その一　月額の帝国民", `<p>毎月決まって入るお金。町民・常連・旦那衆の三段。</p><p>値段と特典は案。<b>決めてほしいこと①</b>。</p>`],
+  ["chokubai", "柱その二　魂直売所", `<p>外のストアに飛ばさず、ここで売り切る。お客さんの名簿が本陣に残る。</p><p>よそのプロデューサーの作品も並べられる（委託の札がついとる三本は見本）。</p>`],
+  ["chochin", "柱その三　提灯通り", `<p>広告。屋号を吊るす・番組で読む。サイバー演歌が好きな人だけが集まる場所やから、数は少なくても濃い。</p>`],
+  ["kawaraban", "番付　界の物差しを持つ", `<p>再生・SNS・チャット・売上・カラオケを足した<b>サイバー演歌番付</b>。毎週出す。</p><p>物差しを持っとる所が胴元。<b>毎週たまる記録は、三年たつと誰にも真似できん財産</b>になる。</p><p><span class="real">YouTube の数字は本物</span>、<span class="smp">ほかは見本</span>。重みの配分が<b>決めてほしいこと②</b>。</p>`],
+  ["chouba", "帳場　預かって、割って、届ける", `<p>よその作品を預かったとき、売上と会費と広告を<b>自動で割って月末に送る</b>。共作も一行で割れる。</p><p>取り分の率が<b>決めてほしいこと③</b>。</p>`],
+  ["housou", "街は生きとる", `<p>ラジオを差すとチャットも開く。書き込みで街が変わる。<b>リクエスト札</b>でお金を払うと、かけたい曲がラジオでかかる。</p><p>ここで「こぶし」「8888」「祝」と打ってみて。</p>`],
+  ["housou", "ほんまもんと見本", `<ul><li class="real">本物：街の絵（ゲームの背景）、ラジオとチャット、MV、YouTube の再生数、番付と分配の計算</li><li class="smp">見本：課金、SNS・チャット・売上の数字、委託の三本、チャットの反応に使う書き込み、リクエスト</li></ul><p>決めてほしいのは三つだけ：<b>①会費の値段 ②番付の重み ③取り分の率</b>。</p>`],
+];
+const QA = [
+  ["お金はどう入る？", "housou", `<p>三本。<b>月額の会費</b>、<b>直売所の売上</b>、<b>提灯通りの広告</b>。それにリクエスト札。どれも YouTube を通らん。</p>`],
+  ["三年後も古びない？", "kawaraban", `<p>流行りの飾りでなく、<b>プロハンさんの絵・筆字・紙と木</b>で作ってある。8トラはもう五十年ものやから、これ以上古くならん。</p><p>中身は逆に、<b>たまるほど値打ちが出る</b>ものを真ん中に置いた：番付の歴史、分配の記録、帝国民の年数、放送の蔵。</p>`],
+  ["よその人の作品は？", "chouba", `<p>預かれる。作品ごとに「権利の持ち分」と「渡す割合」を一行書くだけで、月末に自動で割って送る。</p>`],
+  ["YouTube が止まったら？", "housou", `<p>映像の置き場を差し替えるだけ。お客さんの名簿・売上・番付・音源は本陣が持っとるから、商いは止まらん。</p>`],
+];
+let gStep = 0;
+function guideShow(target, title, html) {
+  $("#guideBody").innerHTML = `<h4>${title}</h4>${html}`;   // 中身はこのファイルに書いた決まった文だけ（外から来た字は入れない）
+  document.querySelectorAll(".sec.spot").forEach(x => x.classList.remove("spot"));
+  const sec = document.getElementById(target);
+  sec.classList.add("spot"); sec.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+}
+function guideStep(i) {
+  gStep = Math.max(0, Math.min(TOUR.length - 1, i));
+  guideShow(...TOUR[gStep]);
+  $("#gPos").textContent = `${gStep + 1} / ${TOUR.length}`;
+  $("#gPrev").disabled = gStep === 0; $("#gNext").disabled = gStep === TOUR.length - 1;
+  log("guide_step", { step: gStep + 1 });
+}
+function guideOpen(on) {
+  $("#guide").hidden = !on; $("#guideBtn").setAttribute("aria-expanded", String(on));
+  if (on) guideStep(gStep); else document.querySelectorAll(".sec.spot").forEach(x => x.classList.remove("spot"));
+  log("guide", { on });
+}
+$("#guideBtn").addEventListener("click", () => guideOpen(true));
+$("#guideClose").addEventListener("click", () => guideOpen(false));
+$("#gPrev").addEventListener("click", () => guideStep(gStep - 1));
+$("#gNext").addEventListener("click", () => guideStep(gStep + 1));
+QA.forEach(([q, target, html]) => $("#gChips").append(el("button", { type: "button", onclick: () => { guideShow(target, q, html); $("#gPos").textContent = "質問"; log("guide_q", { q }); } }, q)));
+
 // ---------- 拡散札（バズの波と本陣をつなぐ）----------
 // 外へ出す時は必ず本陣の「その場所」へ戻るリンクを付ける。戻ってきた人は ?from= で見分けて出迎える。
 function shareURL(to) {
@@ -304,7 +357,7 @@ async function buildChart() {
     $("#bzDetail").replaceChildren(
       e.thumb ? el("img", { src: e.thumb, alt: "" }) : el("span"),
       el("div", {},
-        el("div", { class: "bzd-title" }, `${rankName(e.rank - 1)}　${e.title}`, el("small", {}, e.artist)),
+        el("div", { class: "bzd-title" }, `${rankName(e.rank - 1)}　${e.title}`, el("small", {}, `${e.artist}　番付に${e.weeks}週目`)),
         el("div", { class: "bzd-bar" }, ...stack(e)),
         el("div", { class: "bzd-parts" }, el("span", {}, "合計 ", el("b", {}, e.points.toLocaleString()), " 点"),
           ...Object.keys(SRC).filter(k => k in e.parts).map(k => el("span", {}, `${SRC[k][0]} `, el("b", {}, `${Math.round(e.raw[k] ?? 0).toLocaleString()}${SRC[k][2]}`),
@@ -328,15 +381,16 @@ async function buildKawaraban() {
   try { items = (await getJSON("data/ugoki.json")).items; }
   catch (e) { $("#rack").append(el("p", { class: "note" }, "瓦版を読み込めなかった：" + e.message)); log("error", { where: "ugoki", msg: e.message }); return []; }
   items.forEach(it => { const k = titleKey(it.title); if (k.length >= 3) titleKeys.set(k, cleanTitle(it.title)); });
+  items.filter(it => /【MV】|\[MV\]/.test(it.title)).forEach(it => { const [song, who] = splitArtist(it.title); SONGS.push(who ? `${song}／${who}` : song); });
 
   // 棚：斜めに並んだ8トラ。抜くと開く（MVは映写小屋で、それ以外はYouTubeで）
   items.slice(0, 14).forEach((it, i) => {
     const isMV = /【MV】|\[MV\]|^サイバー演歌MV/.test(it.title);
     const c = eight({ art: it.thumb, title: cleanTitle(it.title), sub: it.views ? `${it.views.toLocaleString()}回` : "公開中",
-      color: NEON[i % NEON.length], key: titleKey(it.title),
+      key: titleKey(it.title),
       onclick: () => {
         log("open_video", { id: it.id, from: "rack", mv: isMV });
-        if (isMV && theaterPlay) { $("#f1025").scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); theaterPlay(it.id); }
+        if (isMV && theaterPlay) { $("#eisha").scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); theaterPlay(it.id); }
         else window.open(it.link, "_blank", "noopener");
       } });
     $("#rack").append(el("div", { class: "slot", id: `v-${it.id}` }, c, fuda(it.title, `v-${it.id}`)));
@@ -369,8 +423,10 @@ async function buildTheater(items) {
   const carts = new Map();
 
   mv.forEach((it, i) => {
-    const c = eight({ art: it.thumb, title: cleanTitle(it.title) + (tracks[it.id] ? " 🎤" : ""), color: NEON[i % NEON.length], key: titleKey(it.title),
-      onclick: () => play(it) });
+    const [song, who] = splitArtist(it.title);
+    const c = el("button", { class: "bill", type: "button", "data-key": titleKey(it.title), onclick: () => play(it) },
+      el("span", { class: "no" }, String(i + 1).padStart(2, "0")), el("img", { src: it.thumb, alt: "", loading: "lazy" }),
+      el("span", {}, el("b", {}, song + (tracks[it.id] ? "（唄）" : "")), el("small", {}, who || "引火帝国")));
     carts.set(it.id, c); bill.append(c);
   });
   theaterPlay = id => { const it = mv.find(x => x.id === id); if (it) play(it); };
@@ -413,7 +469,7 @@ async function buildTheater(items) {
   });
 
   async function play(it) {
-    carts.forEach((c, id) => { c.toggleAttribute("aria-current", id === it.id); c.classList.toggle("playing", id === it.id); });
+    carts.forEach((c, id) => { if (id === it.id) c.setAttribute("aria-current", "true"); else c.removeAttribute("aria-current"); });
     const s = $("#screen"); s.classList.add("open");
     cur = it; noise(180); clunk();
     log("play_mv", { id: it.id, karaoke });
@@ -441,13 +497,14 @@ async function buildVending() {
   }
   catch (e) { $("#vmGlass").append(el("p", {}, "品書きを読み込めなかった")); log("error", { where: "chokubai", msg: e.message }); return; }
   items.forEach(it => { const k = titleKey(it.title); if (k.length >= 3 && !titleKeys.has(k)) titleKeys.set(k, it.title); });
+  items.filter(it => it.kind === "single" && !it.sample).forEach(it => SONGS.push(it.title));
   const glass = $("#vmGlass"), tray = $("#vmTray");
   let inTray = null;
   items.forEach((it, i) => {
     const btn = el("button", { type: "button", "aria-label": `${it.title} ¥${it.price}`, onclick: () => vend(it, btn, i) },
       el("span", {}, `¥${it.price.toLocaleString()}`), el("small", {}, it.kind === "album" ? "アルバム" : "シングル"));
     const itaku = (it.rights || []).some(r => PRODUCERS[r.producer]?.kind === "委託");
-    glass.append(el("div", { class: "item", "data-kind": it.kind, "data-itaku": itaku ? "1" : "" }, eight({ tag: "div", art: it.art, title: it.art ? null : it.title, color: NEON[i % NEON.length], key: titleKey(it.title), onclick: () => vend(it, btn, i) }),
+    glass.append(el("div", { class: "item", "data-kind": it.kind, "data-itaku": itaku ? "1" : "" }, eight({ tag: "div", art: it.art, title: it.art ? null : it.title, key: titleKey(it.title), onclick: () => vend(it, btn, i) }),
       el("span", { class: "nm" }, it.title, itaku ? el("span", { class: "itaku" }, `委託：${credit(it)}${it.sample ? "（見本）" : ""}`) : null), btn));
   });
   // 絞りこみ：すべて／アルバム／シングル／委託
@@ -463,7 +520,7 @@ async function buildVending() {
   function vend(it, btn, i) {
     btn.classList.add("lit"); setTimeout(() => btn.classList.remove("lit"), 600);
     inTray = it; clunk();
-    tray.replaceChildren(el("div", { class: "drop" }, eight({ tag: "div", art: it.art, color: NEON[i % NEON.length] })),
+    tray.replaceChildren(el("div", { class: "drop" }, eight({ tag: "div", art: it.art })),
       el("span", { class: "tray-name" }, `${it.title}　取り出す→`));
     tray.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
     log("vend", { title: it.title });
@@ -644,5 +701,6 @@ document.addEventListener("click", e => { const a = e.target.closest("[data-log]
   startChat();
   welcome();
   if (location.hash && !params.get("to")) document.querySelector(location.hash)?.scrollIntoView();
+  if (params.has("guide")) guideOpen(true);   // プロハンさんに渡す URL は ?guide を付ける
   if (debug) renderLog();
 })();
