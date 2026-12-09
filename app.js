@@ -138,9 +138,11 @@ $("#radioCart").addEventListener("click", () => {
       src: `https://www.youtube-nocookie.com/embed/${LIVE_ID}?autoplay=1&rel=0`,
       title: "CYBER ENKA BREAK DOWN RADIO 24", allow: "autoplay; encrypted-media; picture-in-picture", allowfullscreen: "",
     }));
-    // YouTube のチャット欄の埋め込み。embed_domain に今のホスト名を渡さないと出ない
+    // YouTube のチャット欄の埋め込み。embed_domain に今のホスト名を渡さないと出ない。
+    // dark_theme=1 で黒地に固定する。付けないと、見る人の端末が暗い表示設定のとき
+    // 「字だけ白・地は白」になって読めない（2026-12-09 実際に起きた）
     $("#chatSlot").replaceChildren(el("iframe", {
-      src: `https://www.youtube.com/live_chat?v=${LIVE_ID}&embed_domain=${location.hostname}`, title: "ライブチャット",
+      src: `https://www.youtube.com/live_chat?v=${LIVE_ID}&embed_domain=${location.hostname}&dark_theme=1`, title: "ライブチャット",
     }));
     $("#chat").hidden = false;
   }, 450);
