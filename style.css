@@ -257,19 +257,29 @@ main,.foot{position:relative;z-index:2}
   background:linear-gradient(90deg,#6e0818,#c8102e 12% 88%,#6e0818);
   box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 0 0 3px #2b0007,0 40px 80px rgba(0,0,0,.7),0 0 70px rgba(200,16,46,.4);
   }
+.vm-tabs{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}
+.vm-tabs button{font-family:var(--f-syuku);font-size:15px;background:#2a0710;color:#f3d6dc;border:1px solid #5a1424;border-radius:999px;padding:4px 14px;cursor:pointer}
+.vm-tabs button[aria-pressed="true"]{background:var(--kin);color:#1a0d00;border-color:var(--kin)}
+.vm-tabs small{font-family:var(--f-dot);font-size:10px;margin-left:4px;opacity:.7}
 .vm-top{display:flex;align-items:center;gap:12px;background:#120408;border-radius:10px;padding:8px 14px;margin-bottom:12px;box-shadow:inset 0 0 14px #000}
 .vm-logo{font-family:var(--f-fude);font-size:44px;line-height:1;color:var(--kin);text-shadow:0 0 14px var(--kin)}
 .vm-copy-wrap{flex:1;overflow:hidden}
 .vm-copy{display:inline-block;font-family:var(--f-dot);font-size:13px;color:#fff;animation:marq 12s linear infinite;white-space:nowrap}
 @keyframes marq{from{transform:translateX(40%)}to{transform:translateX(-70%)}}
-.vm-glass{border-radius:8px;padding:14px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:16px 12px;
+.vm-glass{border-radius:8px;padding:14px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:18px 14px;max-height:760px;overflow-y:auto;scrollbar-color:#5a1424 transparent;
   background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,0) 35%),#14080d;box-shadow:inset 0 0 0 2px #3a0a14,inset 0 0 30px #000}
-.item{display:flex;flex-direction:column;gap:7px;align-items:center}
-.item .eight{--w:88px;cursor:default}
+.item{display:grid;grid-template-rows:auto auto 1fr;gap:6px}
+.item[hidden]{display:none}
+.item .eight{--w:100%;cursor:pointer}
+/* 自販機の8トラはジャケットを大きく（nordw「自販機も視認性わるい」）：リールは隠してラベルを面いっぱいに */
+.item .eight .reel{display:none}
+.item .eight .label{top:11%;bottom:10%;height:auto;left:6%;right:6%}
+.item .eight:hover{transform:translateY(-4px)}
 .item .eight .label b{display:none}
-.item .nm{font-size:11px;line-height:1.3;text-align:center;min-height:2.6em;color:#f6dfe5}
-.item button{all:unset;cursor:pointer;width:100%;box-sizing:border-box;text-align:center;font-family:var(--f-dot);font-size:11px;
-  background:#2a0b12;border:1px solid #5a1424;border-radius:999px;padding:3px 0;color:#7cff9b;text-shadow:0 0 6px #2bff6a}
+.item .nm{font-size:13px;line-height:1.35;color:#fff4f6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.item button{all:unset;cursor:pointer;align-self:end;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:6px;font-family:var(--f-dot);font-size:14px;
+  background:#2a0b12;border:1px solid #5a1424;border-radius:6px;padding:5px 10px;color:#7cff9b;text-shadow:0 0 6px #2bff6a}
+.item button small{font-size:10px;color:#c9a;text-shadow:none}
 .item button:hover,.item button:focus-visible{background:#3d0f1a;box-shadow:0 0 10px #2bff6a}
 .item button.lit{color:#fff;background:#1aff6a;text-shadow:none}
 .vm-tray{margin:14px auto 0;max-width:64%;height:96px;background:#060203;border-radius:6px;border-top:10px solid #2b0007;position:relative;
@@ -357,9 +367,9 @@ body.lit .lantern:not(.empty) .body{box-shadow:0 0 60px #ffd23f;filter:brightnes
 .daifuku tr.house td{border-top:2px solid #1d0f06;border-bottom:0;color:#a50d1e}
 .daifuku .tot{font-size:15px;color:#a50d1e}
 .daifuku .smp{font-family:var(--f-dot);font-size:10px;background:#1d0f06;color:#efe3c8;padding:0 4px;border-radius:2px;margin-left:6px;vertical-align:2px}
-.item .itaku{font-family:var(--f-dot);font-size:9px;color:var(--ao);display:block}
+.item .itaku{font-family:var(--f-dot);font-size:10px;color:var(--ao);display:block}
 .eight.noart .label{background:linear-gradient(150deg,var(--c),#120a14 75%)}
-.item .eight.noart .label b{display:block;font-size:10px;background:none}
+.item .eight.noart .label b{display:block;font-size:14px;background:none;padding:10px}
 .m-rights{font-size:12px;color:#5a3a20;margin:0}
 
 /* ================= 足・ダイヤル・小物 ================= */
@@ -453,8 +463,7 @@ body.lit .lantern:not(.empty) .body{box-shadow:0 0 60px #ffd23f;filter:brightnes
   .theater{grid-template-columns:1fr}
   .stack{max-height:360px}
   .vending{transform:none}
-  .vm-glass{grid-template-columns:repeat(3,1fr)}
-  .item .eight{--w:76px}
+  .vm-glass{grid-template-columns:repeat(2,1fr);max-height:640px}
   .vm-tray{max-width:100%}
   .poster.game,.poster.misora{transform:none}
   .fuda-wall{gap:26px}

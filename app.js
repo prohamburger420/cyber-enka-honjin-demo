@@ -444,10 +444,21 @@ async function buildVending() {
   const glass = $("#vmGlass"), tray = $("#vmTray");
   let inTray = null;
   items.forEach((it, i) => {
-    const btn = el("button", { type: "button", onclick: () => vend(it, btn, i) }, `¥${it.price.toLocaleString()}`);
+    const btn = el("button", { type: "button", "aria-label": `${it.title} ¥${it.price}`, onclick: () => vend(it, btn, i) },
+      el("span", {}, `¥${it.price.toLocaleString()}`), el("small", {}, it.kind === "album" ? "アルバム" : "シングル"));
     const itaku = (it.rights || []).some(r => PRODUCERS[r.producer]?.kind === "委託");
-    glass.append(el("div", { class: "item" }, eight({ tag: "div", art: it.art, title: it.art ? null : it.title, color: NEON[i % NEON.length], key: titleKey(it.title) }),
+    glass.append(el("div", { class: "item", "data-kind": it.kind, "data-itaku": itaku ? "1" : "" }, eight({ tag: "div", art: it.art, title: it.art ? null : it.title, color: NEON[i % NEON.length], key: titleKey(it.title), onclick: () => vend(it, btn, i) }),
       el("span", { class: "nm" }, it.title, itaku ? el("span", { class: "itaku" }, `委託：${credit(it)}${it.sample ? "（見本）" : ""}`) : null), btn));
+  });
+  // 絞りこみ：すべて／アルバム／シングル／委託
+  const tabs = [["すべて", () => true], ["アルバム", x => x.dataset.kind === "album"], ["シングル", x => x.dataset.kind === "single"], ["委託", x => !!x.dataset.itaku]];
+  tabs.forEach(([name, f], k) => {
+    const n = [...glass.children].filter(f).length;
+    $("#vmTabs").append(el("button", { type: "button", "aria-pressed": String(k === 0), onclick: e => {
+      $("#vmTabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === e.currentTarget)));
+      [...glass.children].forEach(x => { x.hidden = !f(x); });
+      glass.scrollTop = 0; log("vm_filter", { tab: name });
+    } }, name, el("small", {}, String(n))));
   });
   function vend(it, btn, i) {
     btn.classList.add("lit"); setTimeout(() => btn.classList.remove("lit"), 600);
