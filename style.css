@@ -169,12 +169,12 @@ main{overflow-x:clip}
 .chart-legend em.real{background:#1d5a2a;color:#bff5c8}
 /* ---- デコトラ：番付を箱の横っ腹に載せる（nordw 2026-12-09「ネオンサイバーデコトラに。チープにならないよう」）
    手本は nordw が示した MV（望月琉叶「トラック野郎2027」）：鏡のようなメッキ／桃・水色・琥珀の電飾の帯／金の箱絵／濡れた地面の映り込み。
-   車を線で描きこまず、「メッキ・電飾・行灯・箱絵（青海波）」の四つの素材を重ねて形にする。
+   荷台は「メッキ・電飾・行灯・箱絵（青海波）」の素材を重ねて形にする。運転台とタイヤは SVG で描きこむ（下の .dk-cab）。
    ネオンの色（桃と水色）はこの車だけ。ほかの部品には広げない。 ---- */
 .deko{--pk:#ff3d8b;--cy:#4fe3ff;--amber:#ffb648;--gold:#d9b25a;
   --steel:linear-gradient(180deg,#fbfdff,#aeb7c2 30%,#f2f5f9 46%,#5f6872 62%,#c6ced7 80%,#8b95a1);
   --chrome:linear-gradient(168deg,#f4f7fb 0%,#8e98a6 12%,#ff9cc4 22%,#e8eef5 31%,#69727f 43%,#8fe9ff 55%,#dfe6ee 64%,#4d5560 76%,#ffc98a 86%,#aab3bf 100%);
-  position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(140px,16vw,210px);align-items:end;gap:5px;padding-bottom:58px;isolation:isolate}
+  --cabw:clamp(170px,19vw,260px);position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--cabw);align-items:end;gap:5px;padding-bottom:calc(var(--cabw) * .36);isolation:isolate}
 .deko::after{content:"";position:absolute;z-index:-2;left:0;right:0;bottom:-34px;height:84px;pointer-events:none;filter:blur(12px);opacity:.9;
   background:radial-gradient(46% 100% at 30% 0,rgba(255,61,139,.6),transparent 72%),radial-gradient(34% 100% at 62% 0,rgba(79,227,255,.42),transparent 72%),radial-gradient(30% 100% at 88% 0,rgba(255,182,72,.5),transparent 72%)}  /* 濡れた路面への映り込み */
 /* 箱：メッキの枠 → 金の縁 → 藍の地に金の青海波（箱絵） */
@@ -203,7 +203,7 @@ main{overflow-x:clip}
 .deko-lamps i:nth-child(2){--c:var(--cy);--g:79,227,255;background-position:9px 0}
 .deko-lamps i:nth-child(3){--c:var(--amber);--g:255,182,72}
 /* 番付の一枚一枚は行灯（うしろから灯った板）。右から左へ */
-.bz-board{position:relative;z-index:1;display:flex;flex-direction:row-reverse;overflow-x:auto;gap:11px;margin:0 6px;padding:5px 5px 7px;scrollbar-color:var(--pk) #0b0c16}
+.bz-board{position:relative;z-index:1;display:flex;flex-direction:row-reverse;overflow-x:auto;gap:8px;margin:0 6px;padding:5px 5px 7px;scrollbar-color:var(--pk) #0b0c16}
 .bz{flex:1 0 74px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px 8px;min-width:74px;cursor:pointer;color:#1d0f06;font:inherit;border:0;border-radius:2px;
   background:linear-gradient(180deg,#fffaf0,#ffefc6 65%,#ffe2a2);
   box-shadow:0 0 0 2px #2b2f36,0 0 0 4px var(--gold),inset 0 0 16px rgba(255,170,60,.5),0 0 16px rgba(255,190,90,.4);transition:box-shadow .2s,transform .2s}
@@ -217,34 +217,27 @@ main{overflow-x:clip}
 .bz .pt{font-family:var(--f-meta);font-size:12px}
 .bz .mini{width:10px;height:50px;display:flex;flex-direction:column-reverse;background:rgba(0,0,0,.08)}
 .bz .mini i{display:block;background:var(--c)}
-/* 運転台（横から）：メッキの車体が街の桃と水色を映す。屋根に行灯、庇と腰に電飾、前に大きなメッキのバンパー */
-.deko-cab{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;align-self:stretch;min-width:0}
-.cab-deck{align-self:flex-start;width:70%;margin:0 0 5px 3%;padding:5px 0 6px;text-align:center;color:#1d0f06;font-family:var(--f-fude);font-size:clamp(15px,1.7vw,22px);letter-spacing:.2em;border-radius:2px;
-  background:linear-gradient(180deg,#fffaf0,#ffe6a8);box-shadow:0 0 0 2px #2b2f36,0 0 0 4px var(--gold),inset 0 0 12px rgba(255,170,60,.6),0 0 20px rgba(255,190,90,.5)}
-.cab-body{position:relative;flex:0 0 66%;min-height:220px;background:var(--chrome);clip-path:polygon(0 0,72% 0,100% 46%,100% 100%,0 100%);border-radius:5px 0 0 0}
-.cab-body::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,30,.05),rgba(10,8,30,.5) 78%,rgba(6,5,18,.82))}   /* 下ほど暗く＝夜 */
-.cab-visor{position:absolute;z-index:1;left:0;top:0;width:74%;height:24px;background:
-  radial-gradient(circle,#fff 0 1.6px,var(--pk) 2.6px,rgba(255,61,139,.55) 4.2px,transparent 5.6px) 2px 2px/14px 10px repeat-x,
-  radial-gradient(circle,#fff 0 1.6px,var(--cy) 2.6px,rgba(79,227,255,.55) 4.2px,transparent 5.6px) 9px 13px/14px 10px repeat-x,var(--steel)}
-.cab-glass{position:absolute;z-index:1;left:36%;top:30px;width:63%;height:34%;clip-path:polygon(0 0,57% 0,100% 100%,0 100%);
-  background:linear-gradient(118deg,rgba(79,227,255,.45),#0d1024 30%,#151a36 55%,rgba(255,61,139,.4) 82%,#0a0c1c)}
-.cab-ladder{position:absolute;z-index:1;left:6%;top:30px;width:22%;height:34%;border-radius:2px;
-  background:repeating-linear-gradient(180deg,#f2f5f9 0 3px,#4d5560 3px 5px,#0d0e16 5px 13px);box-shadow:0 0 0 2px #c6ced7,0 0 12px rgba(79,227,255,.35)}
-.cab-door{position:absolute;z-index:1;left:9%;bottom:15%;font-family:var(--f-fude);font-weight:400;font-size:clamp(20px,2.4vw,32px);color:#1d0f06;writing-mode:vertical-rl;line-height:1;padding:8px 5px;border-radius:2px;
-  background:linear-gradient(180deg,#fffaf0,#ffe2a0);box-shadow:0 0 0 2px var(--gold),inset 0 0 10px rgba(255,170,60,.6),0 0 16px rgba(255,190,90,.55)}
-.cab-belt{position:absolute;z-index:1;left:0;right:0;bottom:6%;height:10px;
-  background:radial-gradient(circle,#fff 0 1.6px,var(--amber) 2.6px,rgba(255,182,72,.55) 4.2px,transparent 5.6px) 2px 0/15px 10px repeat-x,#0c0d14;box-shadow:0 0 10px rgba(255,182,72,.6)}
-.cab-bumper{display:grid;gap:2px;margin:4px -12px 0 0;padding:4px 5px;border-radius:3px 10px 10px 3px;background:var(--steel);box-shadow:0 0 0 1px #59616b,0 0 16px rgba(255,61,139,.45),0 8px 14px rgba(0,0,0,.65)}
-.cab-bumper i{display:block;height:10px;border-radius:5px;background:radial-gradient(circle,#fff 0 1.6px,var(--pk) 2.6px,rgba(255,61,139,.55) 4.2px,transparent 5.6px) 2px 0/15px 10px repeat-x,#0c0d14}
-.cab-bumper i:nth-child(2){background:radial-gradient(circle,#fff 0 1.6px,var(--amber) 2.6px,rgba(255,182,72,.55) 4.2px,transparent 5.6px) 9px 0/15px 10px repeat-x,#0c0d14}
-/* 足まわり：タイヤと、あいだの電飾つきサイドバンパー */
-.deko-under{position:absolute;z-index:-1;left:0;right:0;bottom:0;height:92px;display:flex;align-items:flex-end;gap:8px;padding:0 3% 0 6%;pointer-events:none}
-.wh{flex:0 0 92px;height:92px;border-radius:50%;
-  background:radial-gradient(circle,#f2f5f8 0 5%,#8a929c 6% 8%,#e4e8ec 9% 27%,#7d858f 28% 31%,#c9cfd6 32% 36%,#0c0d11 37% 40%,#17181d 41% 88%,#2c2e35 89% 93%,#0a0a0d 94%);
-  box-shadow:0 8px 12px rgba(0,0,0,.75),0 10px 22px rgba(255,61,139,.35)}
-.deko-skirt{flex:1;height:14px;margin-bottom:26px;border-radius:7px;
-  background:radial-gradient(circle,#fff 0 1.8px,var(--cy) 2.8px,rgba(79,227,255,.55) 4.4px,transparent 6px) 3px 2px/16px 10px repeat-x,var(--steel);box-shadow:0 0 14px rgba(79,227,255,.55)}
-.w3{margin-right:calc(clamp(130px,15vw,200px) * .32)}
+/* 運転台（横から）は SVG で描く（index.html の .dk-cab）。漆塗りの車体＋金線、メッキの庇・バンパー・フェンダー・煙突、屋根の行灯、
+   寝台の窓に金華山のカーテン、乗り口のメッキのステップ。タイヤも SVG（メッキのホイールにナット8つ、街の桃と水色が映る）。
+   2026-12-09 nordw「トラックとか自転車とかが素朴」：CSS の板と灰色の円盤では、車にも自転車の車輪にも見えた。 */
+.dk-defs{position:absolute;width:0;height:0;overflow:hidden}
+.deko-cab{position:relative;align-self:end;min-width:0;margin-bottom:calc(var(--cabw) * -.36)}
+.dk-cab{display:block;width:100%;height:auto;overflow:visible}
+.dk-andon{font-family:var(--f-fude);font-size:31px;letter-spacing:.14em;fill:#1d0f06}
+.dk-yago{font-family:var(--f-fude);font-size:30px;letter-spacing:.1em;fill:#e7c46a;stroke:#3a2206;stroke-width:1.2px;paint-order:stroke}
+/* 足まわり：後ろの二軸、泥除け、あいだの電飾つきサイドバンパー（前輪は運転台の SVG の中） */
+.deko-under{--wd:calc(var(--cabw) * .425);position:absolute;z-index:-1;left:0;right:0;bottom:0;height:var(--wd);display:flex;align-items:flex-end;gap:6px;padding:0 calc(var(--cabw) + 5px) 0 4%;pointer-events:none}
+.deko-under::before{content:"";position:absolute;z-index:-1;left:3%;right:calc(var(--cabw) - 10px);bottom:calc(var(--wd) * .42);height:calc(var(--wd) * .14);background:linear-gradient(180deg,#2a2c34,#0b0c10)}  /* 車台の枠 */
+.wh{flex:0 0 var(--wd);width:var(--wd);height:var(--wd);display:block;overflow:visible;filter:drop-shadow(0 8px 8px rgba(0,0,0,.8))}
+.flap{flex:0 0 calc(var(--wd) * .2);height:calc(var(--wd) * .78);margin-right:4px;border-radius:2px 2px 3px 3px;
+  background:linear-gradient(180deg,#f4f7fa,#8f99a5 9%,#f4f7fa 15%,#2a2c34 16%) ,#111;
+  box-shadow:inset 0 -6px 0 #ff3d8b,0 0 12px rgba(255,61,139,.4)}
+.deko-skirt{flex:1;align-self:flex-end;height:calc(var(--wd) * .3);margin:0 0 calc(var(--wd) * .2) 6px;border-radius:3px;
+  background:
+    radial-gradient(circle,#fff 0 1.6px,var(--cy) 2.6px,rgba(79,227,255,.55) 4.2px,transparent 5.6px) 3px 15%/14px 10px repeat-x,
+    radial-gradient(circle,#fff 0 1.6px,var(--pk) 2.6px,rgba(255,61,139,.55) 4.2px,transparent 5.6px) 10px 85%/14px 10px repeat-x,
+    var(--steel);
+  box-shadow:0 0 0 1px #59616b,0 0 16px rgba(79,227,255,.45)}
 .bz-detail{margin-top:22px;padding:14px 16px;background:rgba(8,6,10,.78);display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center}
 .bz-detail img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:3px}
 .bzd-title{font-family:var(--f-syuku);font-size:22px;line-height:1.3}
@@ -575,12 +568,10 @@ body.lit .lantern:not(.empty) .body{box-shadow:0 0 60px #ffd23f;filter:brightnes
   .deck-slot{width:96px;height:100px}
   .cart-radio{--w:84px;left:6px}
   .led{font-size:16px}
-  .deko{grid-template-columns:minmax(0,1fr);padding-bottom:40px}
+  .deko{--cabw:150px;grid-template-columns:minmax(0,1fr);padding-bottom:44px}   /* スマホは運転台を出さない：出すと番付の札が2枚しか見えなくなる */
   .deko-cab{display:none}
-  .w3{margin-right:0}
-  .deko-under{height:66px}
-  .wh{flex-basis:66px;height:66px}
-  .deko-skirt{margin-bottom:14px}
+  .deko-under{padding-right:4%}
+  .deko-under::before{right:3%}
   .bz .tt{height:170px}
   .deko-andon{padding:8px 12px 9px}
   .bz-detail{grid-template-columns:80px minmax(0,1fr)}
