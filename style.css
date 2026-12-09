@@ -308,31 +308,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
 body{background:
   radial-gradient(120% 60% at var(--mx,70%) var(--my,10%),rgba(255,255,255,.07),transparent 60%),
   linear-gradient(180deg,#0a0a0c,#050506 40%,#0a0a0d)}
-.ink{font-family:var(--f-fude);font-weight:400;
-  background:linear-gradient(105deg,#020203 0%,#2c2c34 38%,#d9dde6 47%,#ffffff 50%,#d9dde6 53%,#2c2c34 62%,#020203 100%);
-  background-size:320% 100%;background-position:100% 0;
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  -webkit-text-stroke:1px rgba(220,228,240,.62);
-  filter:url(#sumi) drop-shadow(0 -1px 0 rgba(255,255,255,.18)) drop-shadow(0 8px 18px rgba(0,0,0,.9));
-  animation:sheen 7s cubic-bezier(.6,0,.4,1) infinite}
-@keyframes sheen{0%{background-position:100% 0}55%,100%{background-position:0 0}}
-/* 床への映り込み（Safari/Chrome）。濡れた黒い床に字が映る */
-.ink:not(.gl-on){-webkit-box-reflect:below -.04em linear-gradient(transparent 62%,rgba(255,255,255,.22))}
-.tate.ink:not(.gl-on){-webkit-box-reflect:right -.06em linear-gradient(to right,transparent 60%,rgba(255,255,255,.16))}
-.tate.ink::before,.tate.ink::after{-webkit-text-stroke:0}
 .rakkan{writing-mode:vertical-rl;align-self:flex-end;font-family:var(--f-boku);font-size:clamp(18px,2.4vw,26px);color:#fff4ee;
   background:#c8102e;padding:6px 4px;border-radius:4px;letter-spacing:.1em;box-shadow:0 0 0 2px #c8102e,0 0 18px rgba(200,16,46,.6);
   transform:rotate(3deg);margin-bottom:12%}
 .honjin .sub{font-family:var(--f-fude);font-weight:400;color:#e8e2d6;letter-spacing:.35em;text-shadow:0 0 1px #fff}
-/* 見出しを全部 筆＋墨に */
-.sec-head .kanji{font-family:var(--f-fude);font-weight:400;font-size:clamp(40px,8vw,76px);
-  background:linear-gradient(105deg,#020203 0%,#2c2c34 38%,#d9dde6 47%,#fff 50%,#d9dde6 53%,#2c2c34 62%,#020203 100%);
-  background-size:320% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;
-  -webkit-text-stroke:1px rgba(220,228,240,.62);
-  filter:url(#sumi) drop-shadow(0 -1px 0 rgba(255,255,255,.16));
-  animation:sheen 9s cubic-bezier(.6,0,.4,1) infinite}
-.sec:nth-of-type(2n) .sec-head .kanji{animation-delay:-3s}
-.sec-head .kanji:not(.gl-on){-webkit-box-reflect:below -.12em linear-gradient(transparent 64%,rgba(255,255,255,.18))}
 .dial-name,.heat-title,.rc b,.yc-go,.yc-body h3,.pass h3,.kc-line,.lead,.foot-copy,.tune-kanji,.vm-logo{font-family:var(--f-fude);font-weight:400}
 .foot-copy{color:#e8e2d6;text-shadow:0 0 1px #fff,0 0 18px rgba(255,59,31,.5)}
 .tune-kanji{color:#f1ece4;text-shadow:0 0 2px #fff,0 0 20px rgba(255,138,61,.55)}
@@ -341,11 +320,15 @@ body{background:
 .card,.heat-wrap,.kozue-card,.rc,.yugi-card,.radio{border-color:#26262c;
   background-image:linear-gradient(160deg,rgba(255,255,255,.06),transparent 30%)}
 .card:hover,.yugi-card:hover{box-shadow:0 0 0 1px rgba(220,226,236,.35),0 14px 40px rgba(0,0,0,.7)}
-@media (prefers-reduced-motion:reduce){.ink,.sec-head .kanji{animation:none;background-position:30% 0}}
 
-/* ===== 筆字シェーダー（ink.js）が動いたら、CSS版の字は場所取りだけにする ===== */
-[data-ink]{position:relative}
-.gl-on{color:transparent!important;-webkit-text-stroke:0!important;background:none!important;filter:none!important;
-  text-shadow:none!important;animation:none!important}
-.sec-head .kanji,.tate{font-family:"Yuji Boku","Yuji Syuku",serif!important}
-.ink-gl{position:absolute;pointer-events:none;z-index:1}
+
+/* ===== 筆文字（2026-12-09 nordw「普通にダイナミックな筆文字を綺麗にかっこよく」）=====
+   シェーダー・にじみ・艶は外した（「いまひとつきれいにならない」）。太い筆の書体を生成りの白でくっきり。
+   勢いは app.js が一字ずつ大きさと傾きを変えて出す（.fude-c）。 */
+.tate,.sec-head .kanji{font-family:"Yuji Boku","Yuji Syuku",serif!important;font-weight:400;color:#f4efe4;
+  background:none;-webkit-text-stroke:0;filter:none;animation:none;
+  text-shadow:0 3px 0 rgba(0,0,0,.7),0 0 1px rgba(255,255,255,.5)}
+.sec-head .kanji{font-size:clamp(44px,8.5vw,84px);letter-spacing:0;line-height:1.05}
+.fude-c{display:inline-block;transform-origin:50% 60%;
+  transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--r,0deg)) scale(var(--s,1))}
+.tate.glitch::before,.tate.glitch::after{display:none}

@@ -406,3 +406,19 @@ document.addEventListener("click", e => { const a = e.target.closest("[data-log]
   if (location.hash && !params.get("to")) document.querySelector(location.hash)?.scrollIntoView();
   if (debug) renderLog();
 })();
+
+// 筆文字の勢い（2026-12-09）：一字ずつ大きさと傾きを変える。頭の字を大きく、あとは字の形で決まる小さな揺れ。
+document.querySelectorAll("[data-ink]").forEach(el => {
+  const chars = [...el.textContent.trim()];
+  el.setAttribute("aria-label", chars.join(""));
+  el.textContent = "";
+  chars.forEach((ch, i) => {
+    const h = (ch.codePointAt(0) * 2654435761) >>> 0;          // 字ごとに決まる揺れ（毎回同じ）
+    const s = i === 0 ? 1.16 : .9 + (h % 13) / 100;
+    const r = ((h >> 4) % 9) - 4;
+    const c = document.createElement("span");
+    c.className = "fude-c"; c.textContent = ch; c.setAttribute("aria-hidden", "true");
+    c.style.cssText = `--s:${s};--r:${r}deg;--dy:${((h >> 8) % 5) - 2}px`;
+    el.append(c);
+  });
+});
