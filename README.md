@@ -24,3 +24,12 @@
 - リクエスト札（お金を払ってラジオで曲をかける・見本）。送出への載せ方は `app.js` のコメント
 - 番付の歴史：`python ranking/rank.py --confirm --day 日付` で `data/ranking-history/` に週ごとに残る
 - セクションの名前を周波数から意味のある名前に（#housou #kawaraban #eisha #chokubai #yugi #nyukoku #chochin #chouba）
+
+## 2026-12-09 深夜　足したもの
+- 番付をデコトラの箱に（メッキ・三色の電飾・行灯の札・金の青海波）。ラジオでかかった回数を番付の所に追加（持ち点10・いまは見本）
+- 映写小屋：PC では MV がビルの壁の大画面に斜めに映る
+- 会費：旦那衆は ¥5,000 から上限なし。入国すると、その額で入れる部屋が出る（表の札には書かない）
+- リクエスト札：頼める曲は局の曲棚（`data/radio-library.json`）から。空のあいだは見本の一覧
+- 案内係の AI：裏口は `guide-server/`（Netlify）。**いまは閉じてある**。開け方と、閉じた理由は `guide-server/README.md`
+- 局の機械で確かめること：`radio/KYOKU_DE_TAMESU.md`
+- チャット欄：黒地に固定（暗い表示設定の端末で白地に白になっていた）

@@ -1,0 +1,7 @@
+# 本陣の案内係（AI）の裏。置き場は Netlify の関数。
+# 鍵（ANTHROPIC_API_KEY）は Netlify の環境変数に置く。このリポジトリには書かない。
+[build]
+  publish = "public"
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

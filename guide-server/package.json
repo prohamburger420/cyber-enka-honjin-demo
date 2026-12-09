@@ -1,0 +1,13 @@
+{
+  "name": "honjin-guide-server",
+  "private": true,
+  "type": "module",
+  "description": "本陣の案内係（AI）の裏。鍵を持つのはここだけ。ページ側には鍵を置かない。",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "@netlify/blobs": "^11.1.12"
+  }
+}

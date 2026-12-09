@@ -2,14 +2,15 @@
  "_note": "サイバー演歌番付（週間）。ranking/rank.py が書く。決まりは rank.py の先頭と weights.json。",
  "week": "2026-W50",
  "period": "2026-12-07〜2026-12-13",
- "made": "2026-12-09T17:29+09:00",
+ "made": "2026-12-09T17:51+09:00",
  "kind": "速報",
  "weights": {
-  "youtube": 35,
-  "sns": 25,
+  "youtube": 30,
+  "sns": 20,
   "chat": 15,
   "sales": 15,
-  "plays": 10
+  "plays": 10,
+  "radio": 10
  },
  "sources": {
   "youtube": {
@@ -18,19 +19,23 @@
   },
   "chat": {
    "status": "見本",
-   "note": "見本（作り話の数字）。集める仕組みができた所から本物に置き換わる。sns=X等で触れた人数、chat=チャットで触れた人数×日、sales=直売所で売れた数、plays=本陣での再生＋カラオケ"
+   "note": "見本（作り話の数字）。集める仕組みができた所から本物に置き換わる。sns=X等で触れた人数、chat=チャットで触れた人数×日、sales=直売所で売れた数、plays=本陣での再生＋カラオケ、radio=ラジオでかかった回数（局の履歴が届くまでの見本）"
   },
   "sns": {
    "status": "見本",
-   "note": "見本（作り話の数字）。集める仕組みができた所から本物に置き換わる。sns=X等で触れた人数、chat=チャットで触れた人数×日、sales=直売所で売れた数、plays=本陣での再生＋カラオケ"
+   "note": "見本（作り話の数字）。集める仕組みができた所から本物に置き換わる。sns=X等で触れた人数、chat=チャットで触れた人数×日、sales=直売所で売れた数、plays=本陣での再生＋カラオケ、radio=ラジオでかかった回数（局の履歴が届くまでの見本）"
   },
   "sales": {
    "status": "見本",
-   "note": "見本（作り話の数字）。集める仕組みができた所から本物に置き換わる。sns=X等で触れた人数、chat=チャットで触れた人数×日、sales=直売所で売れた数、plays=本陣での再生＋カラオケ"
+   "note": "見本（作り話の数字）。集める仕組みができた所から本物に置き換わる。sns=X等で触れた人数、chat=チャットで触れた人数×日、sales=直売所で売れた数、plays=本陣での再生＋カラオケ、radio=ラジオでかかった回数（局の履歴が届くまでの見本）"
   },
   "plays": {
    "status": "見本",
-   "note": "見本（作り話の数字）。集める仕組みができた所から本物に置き換わる。sns=X等で触れた人数、chat=チャットで触れた人数×日、sales=直売所で売れた数、plays=本陣での再生＋カラオケ"
+   "note": "見本（作り話の数字）。集める仕組みができた所から本物に置き換わる。sns=X等で触れた人数、chat=チャットで触れた人数×日、sales=直売所で売れた数、plays=本陣での再生＋カラオケ、radio=ラジオでかかった回数（局の履歴が届くまでの見本）"
+  },
+  "radio": {
+   "status": "見本",
+   "note": "見本（作り話の数字）。集める仕組みができた所から本物に置き換わる。sns=X等で触れた人数、chat=チャットで触れた人数×日、sales=直売所で売れた数、plays=本陣での再生＋カラオケ、radio=ラジオでかかった回数（局の履歴が届くまでの見本）"
   }
  },
  "entries": [
@@ -41,20 +46,22 @@
    "key": "帰ってこいよ",
    "thumb": "https://i.ytimg.com/vi/-zMTqX8UtCY/hqdefault.jpg",
    "link": "https://www.youtube.com/watch?v=-zMTqX8UtCY",
-   "points": 2960.1,
+   "points": 2652.0,
    "parts": {
-    "youtube": 2232.9,
+    "youtube": 1913.9,
     "chat": 186.2,
-    "sns": 379.4,
+    "sns": 303.5,
     "sales": 0.0,
-    "plays": 161.6
+    "plays": 161.6,
+    "radio": 86.8
    },
    "raw": {
     "youtube": 126000,
     "chat": 18.0,
     "sns": 95.0,
     "sales": 0.0,
-    "plays": 160.0
+    "plays": 160.0,
+    "radio": 19.0
    },
    "prev": null,
    "weeks": 1,
@@ -67,20 +74,22 @@
    "key": "轟天雷歌",
    "thumb": "https://i.ytimg.com/vi/Rp6C3y6CynI/hqdefault.jpg",
    "link": "https://www.youtube.com/watch?v=Rp6C3y6CynI",
-   "points": 2145.6,
+   "points": 2099.5,
    "parts": {
-    "youtube": 531.6,
+    "youtube": 455.7,
     "chat": 393.1,
-    "sns": 559.1,
+    "sns": 447.3,
     "sales": 480.0,
-    "plays": 181.8
+    "plays": 181.8,
+    "radio": 141.6
    },
    "raw": {
     "youtube": 30000,
     "chat": 38.0,
     "sns": 140.0,
     "sales": 8.0,
-    "plays": 180.0
+    "plays": 180.0,
+    "radio": 31.0
    },
    "prev": null,
    "weeks": 1,
@@ -93,20 +102,22 @@
    "key": "雷鳴江湖",
    "thumb": "https://i.ytimg.com/vi/gfHrn2eUJ0k/hqdefault.jpg",
    "link": "https://www.youtube.com/watch?v=gfHrn2eUJ0k",
-   "points": 1097.3,
+   "points": 1092.8,
    "parts": {
-    "youtube": 95.7,
+    "youtube": 82.0,
     "chat": 310.3,
-    "sns": 479.2,
+    "sns": 383.4,
     "sales": 0.0,
-    "plays": 212.1
+    "plays": 212.1,
+    "radio": 105.0
    },
    "raw": {
     "youtube": 5400,
     "chat": 30.0,
     "sns": 120.0,
     "sales": 0.0,
-    "plays": 210.0
+    "plays": 210.0,
+    "radio": 23.0
    },
    "prev": null,
    "weeks": 1,
@@ -119,20 +130,22 @@
    "key": "グルーヴィン幽玄2026",
    "thumb": "https://i.ytimg.com/vi/6ez5sJPMIyc/hqdefault.jpg",
    "link": "https://www.youtube.com/watch?v=6ez5sJPMIyc",
-   "points": 1025.5,
+   "points": 1060.2,
    "parts": {
-    "youtube": 177.2,
+    "youtube": 151.9,
     "chat": 0.0,
-    "sns": 87.9,
+    "sns": 70.3,
     "sales": 720.0,
-    "plays": 40.4
+    "plays": 40.4,
+    "radio": 77.6
    },
    "raw": {
     "youtube": 10000,
     "chat": 0.0,
     "sns": 22.0,
     "sales": 12.0,
-    "plays": 40.0
+    "plays": 40.0,
+    "radio": 17.0
    },
    "prev": null,
    "weeks": 1,
@@ -145,20 +158,22 @@
    "key": "ヤバ寿司",
    "thumb": "https://i.ytimg.com/vi/Ty1Zm8EWuxU/hqdefault.jpg",
    "link": "https://www.youtube.com/watch?v=Ty1Zm8EWuxU",
-   "points": 845.6,
+   "points": 849.6,
    "parts": {
     "youtube": 0.0,
     "chat": 155.2,
-    "sns": 299.5,
+    "sns": 239.6,
     "sales": 300.0,
-    "plays": 90.9
+    "plays": 90.9,
+    "radio": 63.9
    },
    "raw": {
     "youtube": 0,
     "chat": 15.0,
     "sns": 75.0,
     "sales": 5.0,
-    "plays": 90.0
+    "plays": 90.0,
+    "radio": 14.0
    },
    "prev": null,
    "weeks": 1,
@@ -171,20 +186,22 @@
    "key": "ネオンしぐれ",
    "thumb": "https://i.ytimg.com/vi/n2taCD3ZtCY/hqdefault.jpg",
    "link": "https://www.youtube.com/watch?v=n2taCD3ZtCY",
-   "points": 577.7,
+   "points": 574.8,
    "parts": {
-    "youtube": 283.5,
+    "youtube": 243.0,
     "chat": 113.8,
-    "sns": 119.8,
+    "sns": 95.8,
     "sales": 0.0,
-    "plays": 60.6
+    "plays": 60.6,
+    "radio": 61.6
    },
    "raw": {
     "youtube": 16000,
     "chat": 11.0,
     "sns": 30.0,
     "sales": 0.0,
-    "plays": 60.0
+    "plays": 60.0,
+    "radio": 13.5
    },
    "prev": null,
    "weeks": 1,
@@ -197,20 +214,22 @@
    "key": "おやりなさい（2026）",
    "thumb": "https://i.ytimg.com/vi/bkOVObFygAs/hqdefault.jpg",
    "link": "https://www.youtube.com/watch?v=bkOVObFygAs",
-   "points": 374.1,
+   "points": 446.3,
    "parts": {
-    "youtube": 125.8,
+    "youtube": 107.8,
     "chat": 93.1,
-    "sns": 119.8,
+    "sns": 95.8,
     "sales": 0.0,
-    "plays": 35.4
+    "plays": 35.4,
+    "radio": 114.2
    },
    "raw": {
     "youtube": 7100,
     "chat": 9.0,
     "sns": 30.0,
     "sales": 0.0,
-    "plays": 35.0
+    "plays": 35.0,
+    "radio": 25.0
    },
    "prev": null,
    "weeks": 1,
@@ -223,20 +242,22 @@
    "key": "ラーメン入魂",
    "thumb": "https://i.ytimg.com/vi/KanaxaJjzWM/hqdefault.jpg",
    "link": "https://www.youtube.com/watch?v=KanaxaJjzWM",
-   "points": 329.4,
+   "points": 394.2,
    "parts": {
-    "youtube": 26.6,
+    "youtube": 22.8,
     "chat": 72.4,
-    "sns": 159.7,
+    "sns": 127.8,
     "sales": 0.0,
-    "plays": 70.7
+    "plays": 70.7,
+    "radio": 100.5
    },
    "raw": {
     "youtube": 1500,
     "chat": 7.0,
     "sns": 40.0,
     "sales": 0.0,
-    "plays": 70.0
+    "plays": 70.0,
+    "radio": 22.0
    },
    "prev": null,
    "weeks": 1,
@@ -249,20 +270,22 @@
    "key": "ネオンしぐれ",
    "thumb": "https://i.ytimg.com/vi/4mwKNWHRELI/hqdefault.jpg",
    "link": "https://www.youtube.com/watch?v=4mwKNWHRELI",
-   "points": 294.2,
+   "points": 331.8,
    "parts": {
     "youtube": 0.0,
     "chat": 113.8,
-    "sns": 119.8,
+    "sns": 95.8,
     "sales": 0.0,
-    "plays": 60.6
+    "plays": 60.6,
+    "radio": 61.6
    },
    "raw": {
     "youtube": 0,
     "chat": 11.0,
     "sns": 30.0,
     "sales": 0.0,
-    "plays": 60.0
+    "plays": 60.0,
+    "radio": 13.5
    },
    "prev": null,
    "weeks": 1,
@@ -275,20 +298,22 @@
    "key": "麺より長いこの未練",
    "thumb": "https://i.ytimg.com/vi/Zr_oIL3rf1Q/hqdefault.jpg",
    "link": "https://www.youtube.com/watch?v=Zr_oIL3rf1Q",
-   "points": 186.0,
+   "points": 293.9,
    "parts": {
-    "youtube": 26.6,
+    "youtube": 22.8,
     "chat": 0.0,
-    "sns": 103.8,
+    "sns": 83.1,
     "sales": 0.0,
-    "plays": 55.6
+    "plays": 55.6,
+    "radio": 132.4
    },
    "raw": {
     "youtube": 1500,
     "chat": 0.0,
     "sns": 26.0,
     "sales": 0.0,
-    "plays": 55.0
+    "plays": 55.0,
+    "radio": 29.0
    },
    "prev": null,
    "weeks": 1,
@@ -301,20 +326,22 @@
    "key": "電脳ながしうた",
    "thumb": "https://i.ytimg.com/vi/atc-uEL90z4/hqdefault.jpg",
    "link": "https://www.youtube.com/watch?v=atc-uEL90z4",
-   "points": 164.3,
+   "points": 204.7,
    "parts": {
     "youtube": 0.0,
     "chat": 62.1,
-    "sns": 71.9,
+    "sns": 57.5,
     "sales": 0.0,
-    "plays": 30.3
+    "plays": 30.3,
+    "radio": 54.8
    },
    "raw": {
     "youtube": 0,
     "chat": 6.0,
     "sns": 18.0,
     "sales": 0.0,
-    "plays": 30.0
+    "plays": 30.0,
+    "radio": 12.0
    },
    "prev": null,
    "weeks": 1,

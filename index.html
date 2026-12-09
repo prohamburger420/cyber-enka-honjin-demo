@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Yuji+Syuku&family=Yuji+Boku&family=Shippori+Mincho+B1:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=27">
 </head>
 <body>
 
@@ -68,13 +68,27 @@
 <section id="kawaraban" class="sec kawaraban" data-name="瓦版" data-short="瓦版">
   <header class="sec-head"><h2><span class="kanji" data-ink>瓦版</span><span class="en">いま街で起きとること</span></h2></header>
   <div class="chart" id="chart">
-    <div class="chart-head">
-      <h3 class="chart-name">サイバー演歌番付 <small id="chartWeek"></small></h3>
-      <ul class="chart-legend" id="chartLegend"></ul>
+    <!-- 番付はデコトラの箱に載せる。夜の車体は暗く、形は電飾と磨いた金物で見せる -->
+    <div class="deko">
+      <div class="deko-box">
+        <div class="deko-andon">
+          <h3 class="chart-name">サイバー演歌番付</h3>
+          <span class="deko-week" id="chartWeek"></span>
+        </div>
+        <div class="deko-lamps"><i></i><i></i><i></i></div>
+        <div class="bz-board" id="bzBoard"></div>
+        <div class="deko-lamps"><i></i><i></i><i></i></div>
+      </div>
+      <div class="deko-cab" aria-hidden="true">
+        <div class="cab-deck"><span>祭馬町</span></div>
+        <div class="cab-body"><i class="cab-visor"></i><i class="cab-glass"></i><i class="cab-ladder"></i><b class="cab-door">引火</b><i class="cab-belt"></i></div>
+        <div class="cab-bumper"><i></i><i></i></div>
+      </div>
+      <div class="deko-under" aria-hidden="true"><i class="wh w1"></i><i class="wh w2"></i><i class="deko-skirt"></i><i class="wh w3"></i></div>
     </div>
-    <div class="bz-board" id="bzBoard"></div>
     <div class="bz-detail" id="bzDetail"></div>
-    <p class="chart-how">YouTube の再生だけで決めず、SNS で話題にした人・チャットで曲名を出した人・直売所で買われた数・本陣での再生とカラオケを、所ごとの持ち点で山分けして足す。数えるのは「人数」（同じ人の連投は1日1回まで）。毎週月曜に確定、こずえが朝の番組で上位を読む。</p>
+    <ul class="chart-legend" id="chartLegend"></ul>
+    <p class="chart-how">YouTube の再生だけで決めず、SNS で話題にした人・チャットで曲名を出した人・直売所で買われた数・本陣での再生とカラオケ・ラジオでかかった回数を、所ごとの持ち点で山分けして足す。数えるのは「人数」（同じ人の連投は1日1回まで）。ラジオは局の送出の履歴から直に数えるので、機械の選曲しだいの運も少し入る。毎週月曜に確定、こずえが朝の番組で上位を読む。</p>
   </div>
   <div class="rack-wrap"><div class="rack" id="rack"></div><p class="rack-hint">8トラを引き抜くと開く →</p></div>
   <p class="note">いまは YouTube だけ実データ。X・note・TikTok も同じ形で棚に足す（こずえの番組のニュースと同じデータを使い回す）。</p>
@@ -84,7 +98,8 @@
 <section id="eisha" class="sec eisha" data-name="映写小屋" data-short="映写">
   <header class="sec-head"><h2><span class="kanji" data-ink>映写小屋</span><span class="en">ミュージックビデオとカラオケ</span></h2></header>
   <div class="theater">
-    <div class="screen" id="screen"><div class="screen-idle">演目を選ぶと幕が開く</div></div>
+    <!-- PC では、MV を街のビルの壁の大きな画面として斜めに見上げる（style.css の .tower） -->
+    <div class="tower"><i class="tower-roof" aria-hidden="true"></i><div class="screen" id="screen"><div class="screen-idle">演目を選ぶと幕が開く</div></div><i class="tower-floors" aria-hidden="true"></i></div>
     <div class="stack" id="playbill"></div>
   </div>
   <div class="karaoke-bar">
@@ -126,7 +141,7 @@
   <header class="sec-head"><h2><span class="kanji" data-ink>入国管理局</span><span class="en">月額で帝国民になる</span></h2></header>
   <p class="lead">YouTube の収益に左右されん、本陣の直接の柱。</p>
   <div class="fuda-wall" id="passes"></div>
-  <p class="note">金額と特典はすべて案。実装は Stripe の月額課金（Checkout）に差し替えるだけで動く形にしてある。</p>
+  <p class="note">金額と特典はすべて案。上限は作らない：旦那衆は ¥5,000 から上、払いたい額を自分で決められる。月額の課金は Stripe につなぐ想定（自分で決めた額の月額の作り方は、まだ確かめていない）。</p>
 </section>
 
 <!-- ===== 106.6 提灯通り ===== -->
@@ -174,10 +189,11 @@
 <!-- 案内係：プロハンさんが見るとき、大事な点から順に連れて回る -->
 <button class="guide-btn" id="guideBtn" type="button" aria-expanded="false" aria-controls="guide"><b>案内</b><span>三分でひと回り</span></button>
 <aside class="guide" id="guide" hidden aria-label="案内係">
-  <div class="g-head"><b>案内係 こずえ</b><small>いまは用意した答え。本番は AI につないで、何を聞いても答える</small><button type="button" id="guideClose" aria-label="閉じる">×</button></div>
+  <div class="g-head"><b>案内係 こずえ</b><small id="gMode">用意した案内</small><button type="button" id="guideClose" aria-label="閉じる">×</button></div>
   <div class="g-body" id="guideBody"></div>
   <div class="g-nav"><button type="button" id="gPrev">← 前</button><span id="gPos"></span><button type="button" id="gNext">次 →</button></div>
   <div class="g-chips" id="gChips"></div>
+  <form class="g-ask" id="gAsk" hidden><input id="gQ" type="text" maxlength="400" autocomplete="off" placeholder="こずえに聞く（例：番付の重みはどう決める？）" aria-label="案内係に質問する"><button type="submit">聞く</button></form>
 </aside>
 
 <div class="fx" id="fx" aria-hidden="true"></div>
@@ -196,6 +212,6 @@
 
 <div class="logpanel" id="logpanel" hidden></div>
 
-<script src="app.js?v=21"></script>
+<script src="app.js?v=27"></script>
 </body>
 </html>

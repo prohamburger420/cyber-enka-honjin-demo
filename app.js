@@ -164,7 +164,12 @@ const SAMPLE = [
 ];
 const recent = [];   // 直近1分の書き込み時刻（街の明るさに使う）
 const titleKeys = new Map(); // 曲名の芯 → 表示名
-const SONGS = [];            // リクエストできる曲（MV の曲と直売所のシングル）
+const SONGS = [];            // リクエストできる曲の見本（MV の曲と直売所のシングル）。局の曲棚が届くまでの代わり
+// リクエストできる曲は、局の送出ソフト RadioDJ の曲棚と連動させる（nordw 2026-12-09）。
+// data/radio-library.json = 局の機械で songs 表から写した一覧 {status, made, songs:[{id, artist, title}]}。
+// 「局に無い曲は頼めない」「局で止めてある曲は出ない」を、局のデータそのもので決める。空のあいだは上の見本を出す。
+let LIBRARY = { status: "未接続", songs: [] };
+getJSON("data/radio-library.json").then(j => { if (j && Array.isArray(j.songs)) LIBRARY = j; }).catch(e => log("error", { where: "radio-library", msg: e.message }));
 
 function ingest(m, src = "sample") {
   const text = String(m.text || "").slice(0, 80);
@@ -251,7 +256,10 @@ $("#tryForm").addEventListener("submit", e => {
 //  C. REST の LoadTrackToTop は 2.0.4.x で失敗の報告があり、あてにしない。
 const REQ_PRICE = 300; // 案
 $("#reqBtn").addEventListener("click", () => {
-  const sel = el("select", { "aria-label": "かけたい曲" }, ...SONGS.map(t => el("option", {}, t)));
+  const fromStation = LIBRARY.songs.length > 0;
+  const list = fromStation ? LIBRARY.songs.map(x => ({ v: String(x.id), t: x.artist ? `${x.title}／${x.artist}` : x.title })) : SONGS.map(t => ({ v: t, t }));
+  const sel = el("select", { "aria-label": "かけたい曲" }, ...list.map(x => el("option", { value: x.v }, x.t)));
+  const src = el("small", { class: "req-src" }, fromStation ? `局の曲棚から ${list.length}曲（${(LIBRARY.made || "").slice(0, 10)} の写し）` : "曲の一覧は見本。本番は局の曲棚（RadioDJ）にある曲だけが並ぶ");
   const name = el("input", { placeholder: "呼ばれたい名前（こずえが読む）", maxlength: "20" });
   const msg = el("input", { placeholder: "ひと言（40字まで）", maxlength: "40" });
   const pay = el("button", { type: "button", onclick: () => {
@@ -262,13 +270,55 @@ $("#reqBtn").addEventListener("click", () => {
     log("request_pay", { song: sel.value, hasName: !!name.value, hasMsg: !!msg.value });
   } }, `¥${REQ_PRICE} 払ってリクエスト`);
   openModal({ stamp: "リクエスト", title: "ラジオにリクエスト", body: "局にある曲から選ぶ。こずえが名前とひと言を読んで、その曲をかける。",
-    extra: [el("div", { class: "req-form" }, "かけたい曲", sel, name, msg), el("div", { class: "m-row" }, pay)],
+    extra: [el("div", { class: "req-form" }, "かけたい曲", sel, src, name, msg), el("div", { class: "m-row" }, pay)],
     demo: "デモのためここで止まります。値段は案。本番は決済のあと、局の送出ソフトに「毎時のリクエスト枠」として載せる。" });
   log("request_open");
 });
 
 // ---------- 案内係：大事な点から順に連れて回る ----------
-// いまは用意した答えを出すだけ（AI ではない）。本番は AI につないで、番付・帳場・放送の中身を聞けるようにする。
+// 用意した答え（下の TOUR と QA）が土台。AI（Claude）に聞く欄は、裏口が開いている時だけ出る。
+// 裏口＝guide-server/（Netlify の関数）。鍵はそこにだけあり、このページには無い。
+// ★2026-12-09 nordw「いまは止めておく」：AI の料金の払い方が決まるまで裏口は閉じてある。開け方は guide-server/README.md。
+const GUIDE_URL = "https://cyber-enka-honjin-guide.netlify.app/api/guide";
+let aiOpen = null, aiTalk = [];
+async function aiCheck() {
+  if (aiOpen !== null) return;
+  try { const r = await fetch(GUIDE_URL); aiOpen = r.ok && (await r.json()).open === true; }
+  catch (e) { aiOpen = false; }
+  $("#gAsk").hidden = !aiOpen;
+  $("#gMode").textContent = aiOpen ? "質問は AI（Claude）に送られ、案内を良くするために記録される" : "用意した案内。AI に聞く口は、いまは閉めてある";
+  log("guide_ai_state", { open: aiOpen });
+}
+async function aiAsk(q) {
+  const body = $("#guideBody"), out = el("p", { class: "ai-out" }, "……"), go = el("div", { class: "ai-go" });
+  body.replaceChildren(el("h4", {}, q), out, go);      // 答えは字として入れる（外から来た字を HTML として解釈させない）
+  $("#gPos").textContent = "質問";
+  aiTalk.push({ role: "user", content: q });
+  while (aiTalk.length > 11) aiTalk.splice(0, 2);
+  const t0 = performance.now();
+  try {
+    const r = await fetch(GUIDE_URL, { method: "POST", body: JSON.stringify({ messages: aiTalk }) });
+    if (!r.ok) throw Object.assign(new Error("http"), { status: r.status });
+    const rd = r.body.getReader(), dec = new TextDecoder();
+    let text = "";
+    for (;;) {
+      const { done, value } = await rd.read();
+      if (done) break;
+      text += dec.decode(value, { stream: true }); out.textContent = text; body.scrollTop = body.scrollHeight;
+    }
+    if (!text.trim()) throw new Error("empty");
+    aiTalk.push({ role: "assistant", content: text.slice(0, 3000) });
+    // 答えに出てきた店へ行く札
+    [...document.querySelectorAll(".sec[data-name]")].filter(x => text.includes(x.dataset.name)).slice(0, 3).forEach(x =>
+      go.append(el("button", { type: "button", onclick: () => { x.scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); log("guide_ai_go", { to: x.id }); } }, `${x.dataset.name}へ`)));
+    log("guide_ai", { q, ms: Math.round(performance.now() - t0), len: text.length, turns: aiTalk.length });
+  } catch (e) {
+    aiTalk.pop();
+    out.textContent = e.status === 429 ? "今日はもう聞ける数を使い切ったの。下の札か「次」で案内を進めてね。" : "いまは答えられないの。下の札か「次」で案内を進めてね。";
+    if (e.status === 503) { aiOpen = false; $("#gAsk").hidden = true; }
+    log("guide_ai_error", { q, status: e.status || null, msg: e.message });
+  }
+}
 const TOUR = [
   ["housou", "ここが本陣", `<p>YouTube の収益が止まっても、<b>お客さんの名簿・売上・曲・番付</b>は本陣に残る。それがこの場所の役目。</p><p>柱は三本。順に案内するね。</p>`],
   ["nyukoku", "柱その一　月額の帝国民", `<p>毎月決まって入るお金。町民・常連・旦那衆の三段。</p><p>値段と特典は案。<b>決めてほしいこと①</b>。</p>`],
@@ -281,7 +331,6 @@ const TOUR = [
 ];
 const QA = [
   ["お金はどう入る？", "housou", `<p>三本。<b>月額の会費</b>、<b>直売所の売上</b>、<b>提灯通りの広告</b>。それにリクエスト札。どれも YouTube を通らん。</p>`],
-  ["三年後も古びない？", "kawaraban", `<p>流行りの飾りでなく、<b>プロハンさんの絵・筆字・紙と木</b>で作ってある。8トラはもう五十年ものやから、これ以上古くならん。</p><p>中身は逆に、<b>たまるほど値打ちが出る</b>ものを真ん中に置いた：番付の歴史、分配の記録、帝国民の年数、放送の蔵。</p>`],
   ["よその人の作品は？", "chouba", `<p>預かれる。作品ごとに「権利の持ち分」と「渡す割合」を一行書くだけで、月末に自動で割って送る。</p>`],
   ["YouTube が止まったら？", "housou", `<p>映像の置き場を差し替えるだけ。お客さんの名簿・売上・番付・音源は本陣が持っとるから、商いは止まらん。</p>`],
 ];
@@ -301,13 +350,19 @@ function guideStep(i) {
 }
 function guideOpen(on) {
   $("#guide").hidden = !on; $("#guideBtn").setAttribute("aria-expanded", String(on));
-  if (on) guideStep(gStep); else document.querySelectorAll(".sec.spot").forEach(x => x.classList.remove("spot"));
+  if (on) { guideStep(gStep); aiCheck(); } else document.querySelectorAll(".sec.spot").forEach(x => x.classList.remove("spot"));
   log("guide", { on });
 }
 $("#guideBtn").addEventListener("click", () => guideOpen(true));
 $("#guideClose").addEventListener("click", () => guideOpen(false));
 $("#gPrev").addEventListener("click", () => guideStep(gStep - 1));
 $("#gNext").addEventListener("click", () => guideStep(gStep + 1));
+$("#gAsk").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const q = $("#gQ").value.trim();
+  if (!q || !aiOpen) return;
+  $("#gQ").value = ""; aiAsk(q);
+});
 QA.forEach(([q, target, html]) => $("#gChips").append(el("button", { type: "button", onclick: () => { guideShow(target, q, html); $("#gPos").textContent = "質問"; log("guide_q", { q }); } }, q)));
 
 // ---------- 拡散札（バズの波と本陣をつなぐ）----------
@@ -339,6 +394,7 @@ let theaterPlay = null;
 const SRC = {
   youtube: ["YouTube 再生", "--yt", "回"], sns: ["SNS で話題にした人", "--sns", "人"], chat: ["チャットで曲名を出した人", "--chat", "人日"],
   sales: ["直売所で売れた", "--sales", "本"], plays: ["本陣での再生・カラオケ", "--plays", "回"],
+  radio: ["ラジオでかかった", "--radio", "回"],
 };
 const KANJI_N = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
 const rankName = i => ["横綱", "大関", "関脇", "小結"][i] || `前頭${KANJI_N[i - 4] || i - 3}`;
@@ -566,15 +622,24 @@ function openBuy(it) {
 const PASSES = [
   { kind: "通行手形 壱", name: "町民", price: 480, perks: ["毎朝の番組アーカイブ", "帝国民だけの瓦版", "名前入り入国証"] },
   { kind: "通行手形 弐", name: "常連", price: 1200, perks: ["町民のぜんぶ", "新曲の先行配信", "おたよりを優先して読む"] },
-  { kind: "通行手形 参", name: "旦那衆", price: 5000, perks: ["常連のぜんぶ", "提灯通りに屋号を吊るす", "こずえが番組で名前を呼ぶ"], top: true },
+  { kind: "通行手形 参", name: "旦那衆", price: 5000, perks: ["常連のぜんぶ", "提灯通りに屋号を吊るす", "こずえが番組で名前を呼ぶ"], top: true, open: true },
 ];
+// 上限は作らない（nordw 2026-12-09「5000円をマックスにするのではなく、払いたくて払えれば青天井」）。旦那衆は ¥5,000 から上、好きな額。
+// 金額の段ごとに入れる部屋（チャット）を分ける。★表の札には書かない。入国した人にだけ、入れる部屋を見せる。
+// 自分の段より上の部屋は名前も出さない（「この上にも部屋がある」とだけ）。段の切り方と名前は案。
+const ROOMS = [[480, "町民の間"], [1200, "常連の間"], [5000, "旦那衆の座敷"], [10000, "奥座敷"], [30000, "離れ"], [100000, "天守"]];
 function buildPasses() {
   PASSES.forEach(p => {
     $("#passes").append(el("div", { class: "kifuda" + (p.top ? " top" : "") },
       el("span", { class: "p-kind" }, p.kind), el("h3", {}, p.name),
-      el("div", { class: "price" }, `¥${p.price.toLocaleString()}`, el("small", {}, "／月（案）")),
+      el("div", { class: "price" }, `¥${p.price.toLocaleString()}`, el("small", {}, p.open ? "から／月（案）" : "／月（案）")),
       el("ul", {}, ...p.perks.map(x => el("li", {}, x))),
-      el("button", { type: "button", onclick: () => openPass(p) }, "入国する")));
+      p.open ? el("label", { class: "p-open" }, "上はお気持ちで。上限なし",
+        el("input", { type: "number", min: p.price, step: 1000, value: p.price, inputmode: "numeric", "aria-label": "月の額（円）" })) : "",
+      el("button", { type: "button", onclick: ev => {
+        const inp = ev.currentTarget.parentElement.querySelector(".p-open input");
+        openPass(p, inp ? Math.max(p.price, Math.floor(Number(inp.value) || p.price)) : p.price);
+      } }, "入国する")));
   });
 }
 function stampAgain(text) {
@@ -588,11 +653,15 @@ function openModal({ stamp, title, body, extra = [], demo }) {
   $("#mDemo").textContent = demo;
   $("#modal").hidden = false; clunk();
 }
-function openPass(p) {
-  // 本番はここで Stripe Checkout（月額の Price ID）へ遷移する。
-  openModal({ stamp: "入国許可", title: `${p.name}（¥${p.price.toLocaleString()}／月）`, body: "帝国民として入国を許可する。",
-    demo: "デモのため、ここで止まります。本番は Stripe の月額決済の画面に移ります。" });
-  log("pass_open", { name: p.name });
+function openPass(p, amount = p.price) {
+  // 本番はここで Stripe の月額決済へ。決まった額（町民・常連）は値札ひとつ、旦那衆は入れた額で月額を作る。
+  const mine = ROOMS.filter(([min]) => amount >= min), more = ROOMS.length - mine.length;
+  const rooms = el("div", { class: "m-rooms" }, el("b", {}, "この手形で入れる部屋"),
+    el("ul", {}, ...mine.map(([, n]) => el("li", {}, n)), more ? el("li", { class: "dim" }, "……この上にも部屋がある") : ""));
+  openModal({ stamp: "入国許可", title: `${p.name}（¥${amount.toLocaleString()}／月）`, body: "帝国民として入国を許可する。",
+    extra: [rooms],
+    demo: "デモのため、ここで止まります。本番は Stripe の月額決済の画面に移ります。部屋のことは表の札には書かず、入国した人にだけ見せる。部屋の中（チャット）はまだ作っていない。段の切り方は案。" });
+  log("pass_open", { name: p.name, amount, rooms: mine.length });
 }
 $("#mClose").addEventListener("click", () => { $("#modal").hidden = true; log("modal_close"); });
 $("#modal").addEventListener("click", e => { if (e.target.id === "modal") $("#modal").hidden = true; });

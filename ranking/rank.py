@@ -22,6 +22,11 @@ nordw 2026-12-09「1プラットフォームの再生回数だけでなく SNS�
             番組側 v2/chat_collect.py が書く {messages:[{author,text,ts}], late:[...]} をそのまま読む
   sales   : 魂直売所で売れた数（シングル1本＝1、アルバムは収録曲が分かるまで数えない）
   plays   : 本陣の映写小屋で再生された数＋カラオケで歌われた数（同じ人は1日1回まで）
+  radio   : 24h ラジオでかかった回数。局の送出ソフト RadioDJ の履歴（history 表）から直に数える。
+            選曲は機械が回すので運が少し入る（nordw 2026-12-09「少しランダム要素も入る」）。リクエスト札でかかった分も入る。
+            data/snap/radio/*.json = {"plays":[{"ts":"2026-12-08T10:03:00","artist":"…","title":"…"}]} を読む。
+            ★RadioDJ は履歴を日数で自動的に消す（設定「Keep History For?」）。消える前に毎日写しを取ること。
+            ★リクエストで順位が買える道になるので、持ち点は小さめ（10）。上げるならリクエスト分の数え方を先に決める。
 
 ■ 不正よけ（量を「人数」で数えるのはこのため）
   同じ人の連投・連打は1日1回まで。買ったものだけ数える。重みは週ごとに変えない（変えるなら公表してから）。
@@ -121,6 +126,27 @@ def chat(songs, mon, sun):
     return people_mentions(msgs, songs), {"status": "実データ", "basis": f"{len(msgs)}件の書き込み"}
 
 
+def radio(songs, mon, sun):
+    """ラジオでかかった回数。曲名の芯が題に入っていれば1回。同じ時刻・同じ題の重なり（写しの重複）は1回"""
+    plays = []
+    for p in sorted((SNAP / "radio").glob("*.json")):
+        plays += load(p).get("plays") or []
+    plays = {((m.get("ts") or "")[:19], m.get("title") or "") for m in plays
+             if mon.isoformat() <= (m.get("ts") or "")[:10] <= sun.isoformat()}
+    if not plays:
+        return None, {"status": "未接続", "note": "今週のラジオの履歴の写しが無い"}
+    by_key = defaultdict(list)
+    for s in songs:
+        by_key[s["key"]].append(s["id"])
+    vol = defaultdict(float)
+    for _, title in plays:
+        for k, ids in by_key.items():
+            if len(k) >= 3 and k in title:
+                for i in ids:
+                    vol[i] += 1 / len(ids)
+    return dict(vol), {"status": "実データ", "basis": f"局の履歴 {len(plays)}件"}
+
+
 def sample(name, songs):
     """まだ集める仕組みが無い所の見本（ページに「見本」と出る）。曲名の芯で持つ"""
     p = SNAP / "sample.json"
@@ -171,6 +197,11 @@ def build(day: dt.date):
         v, sources[name] = sample(name, songs)
         if v is not None:
             volumes[name] = v
+    v, sources["radio"] = radio(songs, mon, sun)
+    if v is None:
+        v, sources["radio"] = sample("radio", songs)
+    if v is not None:
+        volumes["radio"] = v
     pts = score(songs, volumes, weights)
 
     prev_rank, weeks_on = {}, defaultdict(int)
@@ -211,6 +242,17 @@ def check():
     assert v == {"a": 1.0, "b": 1.0, "c": 1.0}, v
     p = score([{"id": "a"}, {"id": "b"}], {"youtube": {"a": 3, "b": 1}, "sns": {"a": 0, "b": 0}}, {"youtube": 40, "sns": 60})
     assert p["a"]["youtube"] == 3000.0 and p["b"]["youtube"] == 1000.0 and p["a"]["sns"] == 0.0, p
+    global SNAP
+    import tempfile
+    keep, SNAP = SNAP, Path(tempfile.mkdtemp())
+    (SNAP / "radio").mkdir()
+    (SNAP / "radio" / "a.json").write_text(json.dumps({"plays": [
+        {"ts": "2026-12-08T10:00:00", "title": "轟天雷歌"}, {"ts": "2026-12-08T10:00:00", "title": "轟天雷歌"},   # 写しの重なり → 1回
+        {"ts": "2026-12-09T03:00:00", "title": "轟天雷歌 (Radio Edit)"}, {"ts": "2026-12-09T04:00:00", "title": "ネオンしぐれ"},
+        {"ts": "2026-12-01T04:00:00", "title": "轟天雷歌"}, {"ts": "2026-12-09T05:00:00", "title": "時報"}]}), encoding="utf-8")  # 先週・曲でないもの → 数えない
+    rv, rs = radio(songs, dt.date(2026, 12, 7), dt.date(2026, 12, 13))
+    SNAP = keep
+    assert rv == {"c": 2.0, "a": 0.5, "b": 0.5} and rs["status"] == "実データ", (rv, rs)
     assert title_key("【MV】ネオンしぐれ CYBER ENKA FUNKY Ver. by 紅阪えな") == "ネオンしぐれ"
     assert split_artist("[MV] 轟天雷歌/  雷音こずえ #サイバー演歌") == ("轟天雷歌", "雷音こずえ")
     assert week_of(dt.date(2026, 12, 9))[0] == "2026-W50"
