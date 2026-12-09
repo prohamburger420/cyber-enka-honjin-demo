@@ -25,7 +25,7 @@ import { SYSTEM } from "../../src/knowledge.mjs";
 import { allowedOrigin, parseMessages, jstDay } from "../../src/guard.mjs";
 
 const DEFAULTS = { open: false, model: "claude-opus-5-5", daily: 20, monthly: 300 };
-const DATA = process.env.GUIDE_DATA_BASE || "https://abolabo84-dev.github.io/cyber-enka-honjin-demo/data/";
+const DATA = process.env.GUIDE_DATA_BASE || "https://prohamburger420.github.io/cyber-enka-honjin-demo/data/";
 
 const json = (status, body, headers = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers } });

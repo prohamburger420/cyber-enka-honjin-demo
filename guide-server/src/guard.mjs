@@ -3,7 +3,7 @@ export const LIMITS = { turns: 12, userChars: 400, botChars: 3000, bodyBytes: 20
 
 // 呼んでよいページ。本陣のページと、手元で試すときのアドレスだけ。
 export const ALLOWED = [
-  "https://abolabo84-dev.github.io",
+  "https://prohamburger420.github.io",
   "http://127.0.0.1:8765",
   "http://localhost:8765",
 ];

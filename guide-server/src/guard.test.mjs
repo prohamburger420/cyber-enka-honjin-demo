@@ -26,8 +26,8 @@ test("長すぎ・多すぎ・壊れた本文は断る", () => {
   assert.equal(parseMessages(JSON.stringify({ messages: [u("x")], pad: "p".repeat(LIMITS.bodyBytes) })).error, "too_big");
 });
 test("呼んでよいページだけ", () => {
-  assert.equal(allowedOrigin("https://abolabo84-dev.github.io"), true);
-  assert.equal(allowedOrigin("https://abolabo84-dev.github.io.evil.example"), false);
+  assert.equal(allowedOrigin("https://prohamburger420.github.io"), true);
+  assert.equal(allowedOrigin("https://prohamburger420.github.io.evil.example"), false);
   assert.equal(allowedOrigin(""), false);
 });
 test("日付は日本時間で切る", () => {

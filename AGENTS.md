@@ -11,7 +11,7 @@ nordw 2026-12-09「多くの環境でストレスなくアクセスできるこ�
 ## 動かし方
 - 組み立て工程なし。素の HTML・CSS・JavaScript と JSON だけ（`index.html` `style.css` `app.js` `data/*.json`）
 - 手元で見る：`python -m http.server 8765 --bind 127.0.0.1` → http://127.0.0.1:8765/
-- 公開：`main` に push すると GitHub Pages に出る（https://abolabo84-dev.github.io/cyber-enka-honjin-demo/）
+- 公開：`main` に push すると GitHub Pages に出る（https://prohamburger420.github.io/cyber-enka-honjin-demo/）
 - **`style.css` か `app.js` を変えたら、`index.html` の `?v=数字` を1つ上げる**（上げないと古いものが読まれる）
 - URL に `?debug` で操作ログ（端末の localStorage だけ。外へは送らない）、`?guide` で案内係が最初から開く
 

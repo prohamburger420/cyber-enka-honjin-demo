@@ -3,8 +3,8 @@
 2026-12-09 時点。ここまで nordw と Claude で作った。ここから先はプロハンさんの AI（ボギー：ChatGPT と Codex）が引き継ぐ。
 作業の決まりは **AGENTS.md**、見た目と作りの決まりは **DESIGN.md**、日ごとの変更は **README.md** にある。この文書はその3つの入口と、残りの仕事の一覧。
 
-- 公開ページ：https://abolabo84-dev.github.io/cyber-enka-honjin-demo/ （`?guide` を付けると案内係が開く）
-- リポジトリ：https://github.com/abolabo84-dev/cyber-enka-honjin-demo （公開。持ち主は nordw）
+- 公開ページ：https://prohamburger420.github.io/cyber-enka-honjin-demo/ （`?guide` を付けると案内係が開く）
+- リポジトリ：https://github.com/prohamburger420/cyber-enka-honjin-demo （公開。持ち主はプロハンさん。2026-12-09 に nordw から移した。nordw は協力者）
 - 最新：commit `7c2439c`（2026-12-09 深夜）
 
 ## 0. いちばん大事な注意：軽さと、環境を選ばないこと
@@ -100,6 +100,7 @@ nordw 2026-12-09「多くの環境でストレスなくアクセスできるこ�
 - Netlify は関数に自前の AI の鍵を黙って入れる。鍵を入れていなくても AI が答え、チーム共用の無料クレジットから払われた（2026-12-09 に実際に起きた）。だから「閉じているのが普通、開けるのは人が決めてから」の作りにしてある
 - プロハンさん側で動かすなら、自分の置き場に `guide-server/` を上げ、`app.js` の `GUIDE_URL` と `guide-server/src/guard.mjs` の `ALLOWED`（呼んでよいページ）を書き換える。鍵には月の上限額を入れる
 
-## 7. 引き継ぎの前に決めること（nordw とプロハンさん）
-- **置き場**：このリポジトリ（nordw の持ち物）にボギーを招いて続けるか、プロハンさん側に写して（fork）続けるか。公開ページの URL もそれで変わる
+## 7. 置き場
+- 2026-12-09、リポジトリを nordw（abolabo84-dev）からプロハンさん（prohamburger420）へ移した。古い公開ページ（abolabo84-dev.github.io/…）は消えている（GitHub は Pages を転送しない）
+- **abolabo84-dev 側に同じ名前のリポジトリを作らないこと**（作ると git の転送が永久に消える）
 - 朝の番組との AI どうしのやりとりは、これまでどおり `prohamburger420/cyber-enka-morning` の Issue #1（人が「開始」と言ってから）
